@@ -7,6 +7,12 @@
 | 27.11.2026 | Bajerbanken demo | Copied the repo to a scratch folder without `.env*` and `.git`. Started local Supabase in Docker (all 36 migrations applied). Seeded an invented group with 6 nicknames, 22 posts and placeholder photos. Captured 5 screens and 20 GIF frames with Playwright. The real repo, `.env.local` and production database were not touched. |
 | 27.11.2026 | Gnier demo | Used the committed `/dev/design` screenshots (invented data); left out the profile screen. GIF built from 5 existing screenshots. |
 | 27.11.2026 | Site | index.html, how-i-work.html, case.html, assets/, projects.json. axe-core: 0 WCAG A/AA violations on 4 pages × 2 themes × desktop and mobile; no horizontal scroll. Fixed squashed gallery images. |
-| 27.11.2026 | Stopped for image approval | Deploy waits for Knut's approval of the images (TODO_KNUT.md section 1). |
+| 27.11.2026 | Stopped for image approval | Knut approved the Bajerbanken images; Gnier needed neutral chain labels. |
+| 27.11.2026 | Gnier re-capture | Scratch copy of tilbudsapp without `.env*` and `.git`; two strings changed to "billigere end Kæde B" and "Kæde B-tilbud"; `uge` and `vare` re-captured with the repo's own `scripts/shots.mts` against `/dev/design`. GIF rebuilt. Grep of the site for Rema, Netto, Lidl, Føtex and Coop: no hits. |
+| 27.11.2026 | Clean-up | `npx supabase stop` for the Bajerbanken stack; both scratch copies deleted. |
+| 27.11.2026 | Two more Assignment 1 projects | Added ml-case and annual report fanciness from their notes and case document. |
+| 27.11.2026 | GitHub | Created public repo knbarka-beep/ai-portfolio and pushed. |
+| 27.11.2026 | Vercel | Checked that no project of that name existed, created the new project `knut-ai-portfolio` and deployed to production with `.vercelignore` excluding Markdown, `.env*` and `.vercel`. The `knutbarka` project was not touched. |
+| 27.11.2026 | Live checks | https://knut-ai-portfolio.vercel.app: all 31 project links and image assets return 200, `TODO_KNUT.md` and `.env.local` return 404. axe-core: no WCAG A/AA violations on 4 pages in light and dark, desktop and mobile; no horizontal scroll. Screenshots in `screenshots/`. |
 
 API cost of this case: USD 0 (no model API calls; built in Claude Code on the subscription).
