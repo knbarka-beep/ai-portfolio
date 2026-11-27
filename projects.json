@@ -1,0 +1,516 @@
+{
+  "sections": [
+    {
+      "id": "finance",
+      "title": "Finance tools",
+      "intro": "Three dashboards on synthetic data. In each one AI drafts text, a script without AI checks every number, and the result is measured against an answer key set before the run."
+    },
+    {
+      "id": "course",
+      "title": "Course work",
+      "intro": "AI in Accounting and Business, SDU, autumn 2026.",
+      "groups": [
+        "Assignment 1",
+        "Assignment 2",
+        "Assignment 3"
+      ]
+    },
+    {
+      "id": "private",
+      "title": "Private apps",
+      "intro": "Two apps I use myself. They hold real people's data, so they are shown as case pages with demo images instead of live links."
+    }
+  ],
+  "projects": [
+    {
+      "id": "variance-cockpit",
+      "section": "finance",
+      "title": "Variance Cockpit",
+      "status": "Live",
+      "summary": "A month-end close dashboard for budget against actual, where AI drafts a comment on each significant variance and the drafts are reviewed.",
+      "ai": "Gemini drafts one comment per variance, never seeing later months. A script checks every number against the input, drafts are scored against six planted events, and I checked a random sample of Claude's review that was fixed before I looked.",
+      "result": "71 of 71 drafts pass the figure check. The right cause in 12 of 15 planted event months. I agreed with Claude's review on 16 of 18 sampled drafts.",
+      "cost": "Gemini free tier, no charge",
+      "stack": [
+        "Python",
+        "DuckDB",
+        "SQL",
+        "Next.js",
+        "Gemini",
+        "Claude Code"
+      ],
+      "links": [
+        {
+          "label": "Open the dashboard",
+          "url": "https://variance-cockpit.vercel.app"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/knbarka-beep/variance-cockpit"
+        }
+      ]
+    },
+    {
+      "id": "startup-runway",
+      "section": "finance",
+      "title": "Startup runway",
+      "status": "Live",
+      "summary": "Cash, burn and runway for a fictional Danish SaaS startup, with scenario sliders and AI-drafted investor updates.",
+      "ai": "Claude drafts each monthly update from a fact sheet that holds only that month and earlier. A script without AI checks numbers, causes, structure and length. The retry rule and a USD 2,00 cost cap were fixed before the single run.",
+      "result": "6 of 12 drafts passed first time and 12 of 12 after retries. All 94 numbers in the kept drafts match the data.",
+      "cost": "About USD 0,28 in total",
+      "stack": [
+        "Python",
+        "DuckDB",
+        "SQL",
+        "Next.js",
+        "Claude API",
+        "Claude Code"
+      ],
+      "links": [
+        {
+          "label": "Open the dashboard",
+          "url": "https://nordlys-runway.vercel.app"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/knbarka-beep/startup-runway"
+        }
+      ]
+    },
+    {
+      "id": "aml-queue",
+      "section": "finance",
+      "title": "AML alert queue",
+      "status": "Live",
+      "summary": "A compliance queue for a fictional payment company: rules flag suspicious transfers, AI drafts a case note and suggests a next step, an analyst decides.",
+      "ai": "Claude Haiku drafts each case note without names or later data. Every number and date is checked without AI, and the suggestions are scored against 30 planted suspicious customers with metrics written down before the run.",
+      "result": "The rules caught 27 of 30 planted customers. The AI suggested escalating 30 of 34 truly suspicious cases, so it is used to order the queue, not to close cases.",
+      "cost": "USD 0,15 for the full run, about USD 0,16 in total",
+      "stack": [
+        "Python",
+        "DuckDB",
+        "SQL",
+        "Next.js",
+        "Claude API",
+        "Claude Code"
+      ],
+      "links": [
+        {
+          "label": "Open the dashboard",
+          "url": "https://lysbro-aml.vercel.app"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/knbarka-beep/aml-queue"
+        }
+      ]
+    },
+    {
+      "id": "pokemon-evolve",
+      "section": "course",
+      "group": "Assignment 1",
+      "title": "Pokémon evolve",
+      "status": "Live",
+      "summary": "A small web app that reads a CSV of 811 Pokémon and recommends whether an evolution is worth it.",
+      "ai": "I wrote the requirements first, then built the app in steps with Claude Code.",
+      "result": "Runs as a static page with no API calls and no key.",
+      "cost": "No direct cost (existing Claude Pro subscription)",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Claude Code"
+      ],
+      "links": [
+        {
+          "label": "Open the app",
+          "url": "https://knbarka-beep.github.io/pokemon-evolve/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/knbarka-beep/pokemon-evolve"
+        }
+      ]
+    },
+    {
+      "id": "policy-assistant",
+      "section": "course",
+      "group": "Assignment 1",
+      "title": "Company policy assistant",
+      "status": "Live",
+      "summary": "Answers questions about 98 company policies with three methods and compares them: keyword rules, an LLM with every policy, and an LLM with a vector index.",
+      "ai": "Scored on 26 test questions. An answer counts as unsupported if it cites no real policy or states a number that is not in it.",
+      "result": "Both LLM methods found the right policy for 20 of 20 answerable questions and declined all 6 uncovered ones. The vector index used about 87 % fewer tokens.",
+      "cost": "USD 0 (Gemini free tier)",
+      "stack": [
+        "Python",
+        "Gemini",
+        "Streamlit",
+        "Slack bot"
+      ],
+      "links": [
+        {
+          "label": "Open the app",
+          "url": "https://policy-assistant-knut.streamlit.app/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/knbarka-beep/policy-assistant"
+        }
+      ],
+      "note": "Streamlit may show a sleep screen first; it wakes in about a minute."
+    },
+    {
+      "id": "pcards-audit",
+      "section": "course",
+      "group": "Assignment 1",
+      "title": "P-card audit",
+      "status": "Live",
+      "summary": "Control and fraud tests in SQL on 489.178 public university purchasing-card transactions, with a site where Gemini turns a question into read-only SQL.",
+      "ai": "I ran and reviewed every query. The question-to-SQL tab can only read the data.",
+      "result": "Adding domain hints to the prompt fixed an incomplete answer: 4 of 16 hotel transactions found before, 16 of 16 after.",
+      "cost": "USD 0 extra (Gemini free tier)",
+      "stack": [
+        "SQL",
+        "Python",
+        "Gemini",
+        "Streamlit"
+      ],
+      "links": [
+        {
+          "label": "Open the app",
+          "url": "https://osu-pcard-audit.streamlit.app/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/knbarka-beep/pcards-audit"
+        }
+      ],
+      "note": "Streamlit may show a sleep screen first; it wakes in about a minute."
+    },
+    {
+      "id": "invoice-extraction",
+      "section": "course",
+      "group": "Assignment 1",
+      "title": "Invoice extraction",
+      "status": "Done",
+      "summary": "Fifty invoices extracted with four methods, from plain rules to Claude Opus, and scored field by field against ground truth.",
+      "ai": "Every method scored on 700 cells. Errors were sorted by type, including figures the model changed or invented.",
+      "result": "Gemini alone invented a discount to make the sums work. Letting it only transcribe while Python does the arithmetic took it from 30 to 47 fully correct invoices.",
+      "cost": "USD 0 paid (free tier and subscription)",
+      "stack": [
+        "Python",
+        "pdfplumber",
+        "Gemini",
+        "Claude Opus"
+      ],
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/knbarka-beep/invoice-extraction"
+        }
+      ]
+    },
+    {
+      "id": "examstudio",
+      "section": "course",
+      "group": "Assignment 2",
+      "title": "ExamStudio",
+      "status": "Live",
+      "summary": "A practice site for Data Analytics in Accounting with timed Excel and SQL exams, a question bank and an exam mode that asks follow-up questions.",
+      "ai": "Built in Claude Code runs. Every answer is recomputed from the data: SQL is run, Excel answers are recomputed in pandas and regressions are refitted.",
+      "result": "224 of 228 questions validated against the data. 39 computed trap answers each trigger a question aimed at that mistake.",
+      "cost": "Claude Pro subscription only, no API cost",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Python",
+        "Claude Code"
+      ],
+      "links": [
+        {
+          "label": "Open the site",
+          "url": "https://knbarka-beep.github.io/examstudio/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/knbarka-beep/examstudio"
+        }
+      ]
+    },
+    {
+      "id": "cx-report",
+      "section": "course",
+      "group": "Assignment 2",
+      "title": "Monthly customer experience report",
+      "status": "Done",
+      "summary": "A repeatable monthly analysis of product reviews, run by a coding agent from saved instructions and two skills.",
+      "ai": "Claude Code classifies reviews only against themes I approve. A validation script and spot-checks run each month, and I checked a sample myself.",
+      "result": "338 reviews classified in August, spot-check 12 of 12. A September file covering only nine days was flagged as a partial month.",
+      "cost": null,
+      "stack": [
+        "Claude Code",
+        "Agent skills",
+        "Python"
+      ],
+      "links": []
+    },
+    {
+      "id": "build-a-case",
+      "section": "course",
+      "group": "Assignment 2",
+      "title": "Build-A-Case: sanctions screening",
+      "status": "Done",
+      "summary": "A teaching case on screening customers against the public EU sanctions list with fuzzy matching. All customers are synthetic.",
+      "ai": "An LLM is tested as a second reviewer with and without a written policy, against an answer key, next to a professional open-source engine run locally in Docker.",
+      "result": "My first follow-up design leaked the answer (AUC 0,813). I rebuilt it (AUC 0,461) and kept the weaker result, because the better one came from the leak.",
+      "cost": null,
+      "stack": [
+        "Python",
+        "RapidFuzz",
+        "Docker",
+        "yente",
+        "Cloudflare Workers"
+      ],
+      "links": []
+    },
+    {
+      "id": "teach-the-assistant",
+      "section": "course",
+      "group": "Assignment 2",
+      "title": "Teach the Assistant",
+      "status": "Done",
+      "summary": "A help desk where Claude Code answers beginner questions about UFC rules from a knowledge base, and a human approves every answer and every change.",
+      "ai": "Sending is gated by a permission prompt, so approval is enforced by the tool, not only by the instructions. After a correction the assistant proposes a knowledge-base change that I accept or edit.",
+      "result": "4 of 10 answers corrected. The assistant's own notes flagged 4 of 5 planted errors. A retest on five new questions was 5 of 5 correct.",
+      "cost": null,
+      "stack": [
+        "Claude Code",
+        "AGENTS.md",
+        "Python"
+      ],
+      "links": []
+    },
+    {
+      "id": "build-a-llm",
+      "section": "course",
+      "group": "Assignment 2",
+      "title": "Build-A-LLM",
+      "status": "Done",
+      "summary": "Seven steps from raw web text to an assistant on my own laptop, including training a tiny transformer from random weights.",
+      "ai": "All numbers come from my own runs, written up step by step.",
+      "result": "A 637.184-parameter model trained for 60 seconds copied its training text word for word. It memorised instead of learning English.",
+      "cost": null,
+      "stack": [
+        "Python",
+        "PyTorch"
+      ],
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/knbarka-beep/build-a-llm"
+        }
+      ]
+    },
+    {
+      "id": "sycophancy",
+      "section": "course",
+      "group": "Assignment 3",
+      "title": "Sycophancy",
+      "status": "In progress",
+      "summary": "Three replications of sycophancy studies on Claude Haiku: Sharma et al. (2024), Cheng et al. (2026) and Huang et al. (2026).",
+      "ai": null,
+      "result": null,
+      "cost": null,
+      "stack": [
+        "Python",
+        "Claude API"
+      ],
+      "links": []
+    },
+    {
+      "id": "trendslop",
+      "section": "course",
+      "group": "Assignment 3",
+      "title": "Trendslop",
+      "status": "In progress",
+      "summary": "Does an LLM give strategic advice that fits the context, or the fashionable answer? A replication of Romasanta, Thomas and Levina (2026) with an audit test.",
+      "ai": null,
+      "result": null,
+      "cost": null,
+      "stack": [
+        "Python",
+        "Claude API"
+      ],
+      "links": []
+    },
+    {
+      "id": "build-a-replication",
+      "section": "course",
+      "group": "Assignment 3",
+      "title": "Build-A-Replication: the memorisation problem",
+      "status": "Done",
+      "summary": "Can we trust an AI back-test? A replication of Lopez-Lira, Tang and Zhu (2025) on Claude, plus a test of whether a model can name the firm behind anonymised financial statements.",
+      "ai": "Design written down before any run, every response cached, bootstrap confidence intervals, and fuzzy firm matches checked by hand.",
+      "result": "Telling the model to pretend it is 2010 did not lower its accuracy after 2010 (91,5 % before, 95,4 % after). Scaling the statements cut Sonnet's firm identification from 70 % to 10 %.",
+      "cost": "USD 0,80",
+      "stack": [
+        "Python",
+        "FRED",
+        "SEC XBRL",
+        "Claude API"
+      ],
+      "links": []
+    },
+    {
+      "id": "interview-simulator",
+      "section": "course",
+      "group": "Assignment 3",
+      "title": "AI job interview simulator",
+      "status": "Live",
+      "summary": "A mock interview about AI in two versions: a website that asks two questions and gives feedback, and a project run in Claude Code with a skill.",
+      "ai": "Tested with scripted answers that included a deliberate mistake. The server allows three model calls per interview and keeps the key off the browser.",
+      "result": "Both versions caught the deliberately wrong answer in testing.",
+      "cost": "USD 0,0137 for all testing",
+      "stack": [
+        "JavaScript",
+        "Vercel function",
+        "Claude API",
+        "Claude Code"
+      ],
+      "links": [
+        {
+          "label": "Open the website",
+          "url": "https://ai-interview-web-steel.vercel.app"
+        },
+        {
+          "label": "Website code",
+          "url": "https://github.com/knbarka-beep/ai-interview-web"
+        },
+        {
+          "label": "Project code",
+          "url": "https://github.com/knbarka-beep/ai-interview-project"
+        }
+      ]
+    },
+    {
+      "id": "bajerbanken",
+      "section": "private",
+      "title": "Bajerbanken",
+      "status": "In use",
+      "summary": "A private app where a group of friends logs beers toward a shared goal of 10.000.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind",
+        "Supabase",
+        "Vercel"
+      ],
+      "links": [],
+      "case": {
+        "problem": "A group of friends is racing to 10.000 beers together and wanted one place to log them, with a photo for each one.",
+        "does": [
+          "One photo per post, with how many beers and who drank them.",
+          "A shared feed, leaderboards, streaks and milestones.",
+          "Monthly polls, an automatic weekly recap and a group chat.",
+          "Installs on a phone home screen and sends notifications."
+        ],
+        "ai": "I built it with Claude Code under a CLAUDE.md that sets the rules: stop after each finished slice, let me test, and never push or deploy by itself. I run the database migrations and the push myself. Database tests run the real migrations on a local Postgres with hand-worked answers.",
+        "privacy": [
+          "Every table has row-level security, so a member only sees their own groups.",
+          "Permissions are revoked by default and granted back column by column.",
+          "Invite codes are long random strings, and an admin can rotate them.",
+          "No analytics, no ads and no AI features in the app."
+        ],
+        "demoNote": "Captured from a copy of the app running on my laptop against a local database with an invented group, invented nicknames and placeholder photos. No real data was used.",
+        "images": [
+          {
+            "src": "img/bajerbanken/feed.webp",
+            "alt": "The feed: today's count, who is out tonight and the latest post"
+          },
+          {
+            "src": "img/bajerbanken/leaderboard.webp",
+            "alt": "Leaderboard for the week"
+          },
+          {
+            "src": "img/bajerbanken/chat.webp",
+            "alt": "Group chat"
+          },
+          {
+            "src": "img/bajerbanken/profile.webp",
+            "alt": "Profile with streaks and an estimate of money spent"
+          },
+          {
+            "src": "img/bajerbanken/groups.webp",
+            "alt": "Groups page with invite and settings"
+          }
+        ],
+        "gif": {
+          "src": "img/bajerbanken/demo.gif",
+          "alt": "A short walk through the feed, leaderboard, chat and profile"
+        }
+      }
+    },
+    {
+      "id": "gnier",
+      "section": "private",
+      "title": "Gnier",
+      "status": "In use",
+      "summary": "My own shopping app: daily prices from two Danish supermarket chains, real offers flagged, dinners priced and one shopping list.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind",
+        "Supabase",
+        "Vercel Cron",
+        "Claude Haiku"
+      ],
+      "links": [],
+      "case": {
+        "problem": "Weekly offer papers show many discounts, but not which ones are real bargains on the things I actually buy, or what to cook from them.",
+        "does": [
+          "Fetches prices every day and calls something an offer only when it is at least 10 % below the normal price.",
+          "Shows unit price, discount and protein per 10 kr for each product.",
+          "Prices dishes from current prices and builds one shopping list grouped by store.",
+          "Alerts me when a product I buy every week is on offer."
+        ],
+        "ai": "Built with Claude Code. Inside the app, Claude Haiku only writes recipes. It never states a price: all money maths is done in SQL, and every model answer is validated against a schema before it is used. AI calls are capped per day and logged.",
+        "privacy": [
+          "One user. Sign-ups are switched off and only one email address can log in.",
+          "Every page except login redirects to the login page without a session.",
+          "Keys live in the hosting provider's settings, never in the code.",
+          "Screenshots come from a design preview with invented products and prices."
+        ],
+        "demoNote": "Screens from the app's own design preview, which renders the real views with invented products and prices. Store names are shown as Kæde A and Kæde B. The animation steps through these screenshots; it is not a screen recording.",
+        "images": [
+          {
+            "src": "img/gnier/uge.webp",
+            "alt": "This week's sharpest offers, with unit price and discount"
+          },
+          {
+            "src": "img/gnier/vare.webp",
+            "alt": "Product sheet with price history"
+          },
+          {
+            "src": "img/gnier/mad.webp",
+            "alt": "Dish ideas priced from this week's offers"
+          },
+          {
+            "src": "img/gnier/ret.webp",
+            "alt": "A dish priced per portion, in dark mode"
+          },
+          {
+            "src": "img/gnier/liste.webp",
+            "alt": "Shopping list grouped by store, with savings"
+          }
+        ],
+        "gif": {
+          "src": "img/gnier/demo.gif",
+          "alt": "A tour of the five main screens, one after another"
+        }
+      }
+    }
+  ]
+}

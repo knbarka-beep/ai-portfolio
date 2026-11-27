@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I work with AI | Knut Barka</title>
+<meta name="description" content="The workflow behind every project: AI builds, scripts and answer keys check, a human decides.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e6e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-inner">
+  <a class="brand" href="index.html">Knut Barka</a>
+  <a href="index.html#finance" class="hide-sm">Projects</a>
+  <a href="how-i-work.html" aria-current="page">How I work with AI</a>
+</div></header>
+
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">Workflow</p>
+    <h1>How I work with AI</h1>
+    <p class="lead">I am not a developer. AI writes the code, and I decide what it may do, check what comes out and answer for the result. These are the rules from the CLAUDE.md and LOG files behind the projects.</p>
+  </div>
+
+  <div class="prose">
+    <ol class="steps">
+      <li><strong>Rules before code.</strong> Each project starts with a CLAUDE.md that Claude Code reads every session. It holds the hard rules: synthetic data is labelled as fictional, nothing comes from an employer, and no claim goes in that the numbers do not support. If a task seems to need breaking a rule, it stops and asks.</li>
+      <li><strong>AI builds, I review.</strong> Claude Code writes the code from a short brief. Every choice must be one I can explain, so a simpler solution beats a clever one. On the larger apps it stops after each finished slice so I can test, and I run the database changes, the push and the deploy myself.</li>
+      <li><strong>Scripts check the AI, without AI.</strong> Every number in an AI draft must match a number in its input. Dates may not lie after the case date. Word limits and structure are checked too. A draft that fails gets one follow-up listing what failed, and the result is reported as it is.</li>
+      <li><strong>The test is fixed before the result.</strong> Answer keys, planted events and metrics are written down before the AI runs, and only the evaluation script may read the answer key. The AI never sees data from after the month it comments on. Evaluation rules never change after a result has been seen.</li>
+      <li><strong>A human checks a sample.</strong> When a second model suggests review statuses, I check a random sample that was drawn with a fixed seed and committed before I looked. In the help desk project, every answer needed my approval, enforced by a permission prompt rather than by instructions alone.</li>
+      <li><strong>Cost rules.</strong> Each project has a spend cap, for example USD 2,00, and Claude Code must ask before anything costs money. A dry run prints the worst-case cost first. Responses are cached, so a rerun costs nothing, and each prompt version is run once. On free tiers I note that the provider may use the data, which rules it out for real invoices.</li>
+      <li><strong>Keys stay out of the code.</strong> API keys live in environment variables or the host's secret settings and are never printed or committed. Where a site calls a model, a server function holds the key so the browser never sees it, and a pre-commit hook blocks a key from being committed by mistake.</li>
+      <li><strong>Weak results are reported.</strong> Every project ends with its limitations: one run per prompt, synthetic data, a review mostly done by a model. An honest weak result is worth more than an inflated one.</li>
+    </ol>
+
+    <div class="panel">
+      <h2 style="margin-top:0">What this looks like in numbers</h2>
+      <ul>
+        <li>Variance Cockpit: 71 of 71 AI drafts pass the figure check, and I agreed with the model's review on 16 of 18 sampled drafts.</li>
+        <li>Startup runway: all 94 numbers in the kept investor updates match the data. Two of six retries came from the checker flagging correct text, so the checker was fixed too.</li>
+        <li>Invoice extraction: a cheap model alone invented a discount to make the sums work. Letting it only read the figures while Python did the arithmetic removed every invented figure.</li>
+      </ul>
+      <p><a href="index.html#finance">See all projects ›</a></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Knut Barka</span>
+  <a href="index.html">All projects</a>
+  <a href="https://knutbarka.vercel.app" rel="noopener">CV site</a>
+</footer>
+</body>
+</html>
