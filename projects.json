@@ -213,6 +213,42 @@
       ]
     },
     {
+      "id": "ml-case",
+      "section": "course",
+      "group": "Assignment 1",
+      "title": "Machine learning case: sheep, shelves and overbooking",
+      "status": "Done",
+      "summary": "Three small tests: counting sheep as audit evidence, spotting empty supermarket shelves, and predicting hotel cancellations to decide on overbooking.",
+      "ai": "Sheep counts from ChatGPT, a Claude-written OpenCV script and CountThings were compared. Shelf gaps from Gemini and a specialised Roboflow model were matched box by box and checked by eye.",
+      "result": "ChatGPT searched the web and found the client's own claim of about 3.000 sheep before answering, so I did not use its number as evidence and reported 2.985 from a count I checked by eye.",
+      "cost": null,
+      "stack": [
+        "Python",
+        "OpenCV",
+        "Gemini",
+        "Roboflow",
+        "Orange"
+      ],
+      "links": []
+    },
+    {
+      "id": "annual-report-fanciness",
+      "section": "course",
+      "group": "Assignment 1",
+      "title": "Annual report fanciness and profit",
+      "status": "Done",
+      "summary": "A vision model scored how designed the annual reports of Copenhagen-listed companies look, and the score was regressed on net income.",
+      "ai": "Gemini scored seven page images per report against a fixed five-level rubric. I rescored the first ten reports and dropped the largest company to test the result.",
+      "result": "3.336 mio. DKK more net income per fanciness point (p = 0,064, n = 82). Without Novo Nordisk it falls to 896 mio. DKK (p = 0,109), so the effect rests on one company.",
+      "cost": null,
+      "stack": [
+        "Python",
+        "Gemini",
+        "Regression"
+      ],
+      "links": []
+    },
+    {
       "id": "examstudio",
       "section": "course",
       "group": "Assignment 2",
