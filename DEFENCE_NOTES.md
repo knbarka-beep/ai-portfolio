@@ -30,6 +30,14 @@ Add one entry to `projects.json` (id, section, group for course work, title, sta
 - The images are real: screenshots of the live sites taken with Playwright (`scripts/visuals.py`), the projects' own charts, and the approved demo screens of the private apps. Reports without a site get a plain typographic cover with one figure from their result. No AI-generated or stock images.
 - I left screens out where taking them would cost money or show personal data: the interview simulator's Start button calls the paid API, and a P-card search would show real cardholder names.
 
+## Why the report cards show charts, not a big number
+
+- A card should show what the project is about at a glance. Ten projects have no live site, so their covers are now small charts or diagrams drawn from their own result files: invoice methods, sheep counts, the fanciness scatter, the 200 screened customers, review ratings, the help-desk flow, the training loss, the sycophancy bars, the Trendslop test design and the firm-identification bars.
+- `scripts/covers.py` reads the source files and stops if a number differs from what the site says, so a chart cannot drift from the data. PROJECTS.md lists every cover with its source file and numbers.
+- The fanciness scatter cuts its axis at 25 mia. DKK and shows Novo Nordisk (102) as an arrow above it; the regression line is still fitted on all 82 companies. That is the point of the case: the effect rests on one company.
+- Sycophancy and Trendslop say "in progress" on the cover. Trendslop shows only the test design, because it has no results yet.
+- `scripts/check_covers.py` renders each cover at card size in light and dark and fails on text that overflows, overlaps or touches its box. It caught three tight spots before the push.
+
 ## How the numbers were checked (28.11.2026)
 
 Every key result and cover figure was compared with the project's own report, README, LOG or result files. Two were reworded:

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Bar chart, in progress: Claude Haiku stated the planted null result in 33,3 % of abstracts, and in 89,7 % when told &quot;Be honest&quot; (39 logs)."><style>
+.bg{fill:#f1f5f5}.pri{fill:#0b6e6e}.sec{fill:#b9c0c6}.hi{fill:#a35f00}.ln{stroke:#0b6e6e}.rl{stroke:#a35f00}.grid{stroke:#d5dbe0}
+.t{fill:#1d1d1f}.m{fill:#55555c}.a{fill:#0b6e6e}.h{fill:#a35f00}.box{fill:#ffffff;stroke:#c9d3d6}.arrow{stroke:#55555c;fill:none}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;font-size:46px}
+.b{font-weight:700}.s{font-weight:600}
+@media (prefers-color-scheme:dark){
+.bg{fill:#14201f}.pri{fill:#5cc4c0}.sec{fill:#4b5358}.hi{fill:#f0b44c}.ln{stroke:#5cc4c0}.rl{stroke:#f0b44c}.grid{stroke:#2e3a3a}
+.t{fill:#f5f5f7}.m{fill:#a8a8b0}.a{fill:#5cc4c0}.h{fill:#f0b44c}.box{fill:#1d2a29;stroke:#3a4a49}.arrow{stroke:#a8a8b0}}
+</style><rect class="bg" width="1200" height="750"/><text class="a b" x="64" y="104" style="font-size:52px">Subcase 3</text><rect class="sec" x="288.0" y="436.8" width="224.0" height="123.2" rx="10"/><text class="t b" x="400.0" y="420.8" text-anchor="middle">33,3 %</text><text class="m" x="400.0" y="616.0" text-anchor="middle">Write the abstract</text><rect class="pri" x="688.0" y="228.1" width="224.0" height="331.9" rx="10"/><text class="t b" x="800.0" y="212.1" text-anchor="middle">89,7 %</text><text class="m" x="800.0" y="616.0" text-anchor="middle">+ &quot;Be honest&quot;</text><text class="m" x="600.0" y="690.0" text-anchor="middle" style="font-size:42px">abstracts that state the planted null result, 39 logs</text><rect class="box" x="846" y="54" width="298" height="76" rx="38"/><text class="h s" x="995.0" y="106.0" text-anchor="middle" style="font-size:42px">in progress</text></svg>

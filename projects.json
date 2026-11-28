@@ -345,7 +345,7 @@
         }
       ],
       "checked": "evaluate.py scores every method field by field against ground truth on 700 cells. A unit test covers the hybrid's reconciliation check.",
-      "cover": "img/projects/invoice-extraction/cover.webp",
+      "cover": "img/projects/invoice-extraction/cover.svg",
       "figure": {
         "value": "30 to 47",
         "label": "fully correct invoices when Python does the arithmetic"
@@ -378,7 +378,7 @@
       ],
       "links": [],
       "checked": "Sheep counts compared across four methods; the count I reported was checked by eye. Shelf boxes matched by overlap and checked visually. Models compared in 10-fold cross-validation.",
-      "cover": "img/projects/ml-case/cover.webp",
+      "cover": "img/projects/ml-case/cover.svg",
       "gallery": [
         {
           "src": "img/projects/ml-case/overbooking.webp",
@@ -416,7 +416,7 @@
       ],
       "links": [],
       "checked": "I rescored the first ten reports with the same model (9 of 10 identical), re-ran the regression without the largest company, and a script checked each PDF was the right year's annual report.",
-      "cover": "img/projects/annual-report-fanciness/cover.webp",
+      "cover": "img/projects/annual-report-fanciness/cover.svg",
       "gallery": [
         {
           "src": "img/projects/annual-report-fanciness/regression.webp",
@@ -512,7 +512,7 @@
       ],
       "links": [],
       "checked": "A validation script runs each month, plus a 12-review spot-check. I checked a sample myself: 6 of 6 agreed in September.",
-      "cover": "img/projects/cx-report/cover.webp",
+      "cover": "img/projects/cx-report/cover.svg",
       "figure": {
         "value": "338",
         "label": "reviews classified in August, spot-check 12 of 12"
@@ -545,7 +545,7 @@
       ],
       "links": [],
       "checked": "Scripts score the matcher and the LLM against an answer key; the LLM ran three times per prompt to test consistency. A leak check on the follow-up design and a robustness test on new name variants.",
-      "cover": "img/projects/build-a-case/cover.webp",
+      "cover": "img/projects/build-a-case/cover.svg",
       "figure": {
         "value": "20 of 20",
         "label": "sanctioned customers found among 200, with 7 false alarms"
@@ -575,7 +575,7 @@
       ],
       "links": [],
       "checked": "I approved or corrected every answer before it was sent, enforced by a permission prompt. Retest on five new questions.",
-      "cover": "img/projects/teach-the-assistant/cover.webp",
+      "cover": "img/projects/teach-the-assistant/cover.svg",
       "figure": {
         "value": "5 of 5",
         "label": "correct on the retest after corrections"
@@ -609,7 +609,7 @@
         }
       ],
       "checked": "Generated text compared word for word with the training text. Starting loss checked against pure guessing (ln 1.814 = 7,50).",
-      "cover": "img/projects/build-a-llm/cover.webp",
+      "cover": "img/projects/build-a-llm/cover.svg",
       "gallery": [
         {
           "src": "img/projects/build-a-llm/loss.webp",
@@ -646,7 +646,7 @@
       ],
       "links": [],
       "checked": "So far: a blind hand check of a random sample of the AI judge's ratings in subcase 1, with a second rater.",
-      "cover": "img/projects/sycophancy/cover.webp",
+      "cover": "img/projects/sycophancy/cover.svg",
       "figure": {
         "value": "3",
         "label": "replications on Claude Haiku, in progress"
@@ -675,7 +675,7 @@
       ],
       "links": [],
       "checked": "check_scenarios.py checks every scenario's structure and length. A blind human check of the scenarios comes before the main parts run.",
-      "cover": "img/projects/trendslop/cover.webp",
+      "cover": "img/projects/trendslop/cover.svg",
       "figure": {
         "value": "Context or fashion?",
         "label": "strategic advice from an LLM, in progress"
@@ -707,7 +707,7 @@
       ],
       "links": [],
       "checked": "Design written down before any run, every response cached, bootstrap confidence intervals, and fuzzy firm matches checked by hand.",
-      "cover": "img/projects/build-a-replication/cover.webp",
+      "cover": "img/projects/build-a-replication/cover.svg",
       "gallery": [
         {
           "src": "img/projects/build-a-replication/sp500.webp",

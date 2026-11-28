@@ -3,13 +3,11 @@
     py scripts/visuals.py              # everything
     py scripts/visuals.py aml-queue    # only these slugs
 
-Live sites are captured at 1440x900. Reports get a typographic cover with their
-`figure` from projects.json. Private apps get a cover made from their approved demo images.
+Live sites are captured at 1440x900. Report covers are drawn by scripts/covers.py. Private apps get a cover made from their approved demo images.
 Look at every image before committing it.
 """
 import json
 import sys
-from html import escape
 from pathlib import Path
 
 from PIL import Image
@@ -108,25 +106,6 @@ def live(pg, slug):
     return True
 
 
-COVER_HTML = """<!doctype html><meta charset="utf-8"><style>
-body{{margin:0;width:{w}px;height:{h}px;box-sizing:border-box;padding:96px 104px;display:flex;flex-direction:column;
-font-family:"Segoe UI",-apple-system,Roboto,Arial,sans-serif;color:#f5f5f7;
-background:radial-gradient(900px 520px at 85% -10%,#1d4f4c 0%,rgba(13,13,15,0) 70%),#0f1a1a}}
-.eyebrow{{color:#5cc4c0;font-weight:600;font-size:30px;letter-spacing:.02em;margin:0}}
-h1{{font-size:64px;line-height:1.08;letter-spacing:-.02em;margin:18px 0 0;max-width:1150px;font-weight:700}}
-.fig{{margin-top:auto;font-size:{fs}px;font-weight:700;letter-spacing:-.03em;line-height:1;color:#5cc4c0}}
-.label{{font-size:34px;color:#c9c9d0;margin-top:22px;max-width:1150px}}
-</style><p class="eyebrow">{eyebrow}</p><h1>{title}</h1><div class="fig">{fig}</div><div class="label">{label}</div>"""
-
-
-def typographic(pg, p):
-    fig, label = p["figure"]["value"], p["figure"]["label"]
-    eyebrow = p.get("group") or "Report"
-    pg.set_content(COVER_HTML.format(w=VW, h=VH, eyebrow=escape(eyebrow), title=escape(p["title"]),
-                                     fig=escape(fig), label=escape(label), fs=170 if len(fig) < 12 else 120))
-    shoot(pg, p["slug"], "cover")
-
-
 def private_cover(p):
     """Three approved phone screens side by side on the site's dark background."""
     imgs = [Image.open(ROOT / i["src"]).convert("RGB") for i in p["case"]["images"][:3]]
@@ -157,8 +136,8 @@ def main():
             try:
                 if p.get("case"):
                     private_cover(p)
-                elif not live(pg, p["slug"]):
-                    typographic(pg, p)
+                else:
+                    live(pg, p["slug"])  # reports have no site; their covers come from scripts/covers.py
             except Exception as ex:
                 print("FAILED", p["slug"], str(ex)[:200])
             pg.close()
