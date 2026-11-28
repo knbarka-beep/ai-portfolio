@@ -36,7 +36,8 @@ Cards with a missing cost simply leave the Cost line out. Add the value to `proj
 - The two Streamlit apps (policy assistant, P-card audit) fall asleep and show a wake-up screen. Open them the day before the exam.
 - AI interview simulator: SUBMISSION.md there still lacks your two real transcripts.
 - When Sycophancy and Trendslop finish, change `"status": "In progress"` and fill in `ai`, `checked`, `result`, `cost` in `projects.json`, then run `py scripts/render.py`.
-- All links were live on 27.11.2026. Re-check before the exam: `curl -sL -o /dev/null -w "%{http_code}" <url>` for each link in `projects.json`.
+- Deploys: every push to `main` now goes live by itself (checked 28.11.2026). Run `py scripts/render.py` before committing an edit of `projects.json`; the GitHub Action fails if you forget.
+- All links were live on 28.11.2026. Re-check before the exam: `curl -sL -o /dev/null -w "%{http_code}" <url>` for each link in `projects.json`.
 - Docker Desktop is still open; the Supabase containers are stopped. Quit Docker if you do not need it.
 
 ## 5. Checked and fine
