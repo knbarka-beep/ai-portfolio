@@ -467,6 +467,7 @@
         "problem": "My friends and I have a challenge to drink 10.000 beers together and see who drinks what. At first we posted everything in a Messenger group, a photo of each beer with its number, and it quickly got messy. So I built an app that keeps the count, the overviews and the leaderboard in one place. It was mostly about taking something chaotic and making it tidy and visual: you can take a dual photo with the front and back camera at once, and we can see how many of each beer we have drunk.",
         "does": [
           "One photo per post, with how many beers and who drank them.",
+          "Dual photo: front and back camera in one shot.",
           "A shared feed, leaderboards, streaks and milestones.",
           "Monthly polls, an automatic weekly recap and a group chat.",
           "Installs on a phone home screen and sends notifications."
