@@ -28,6 +28,10 @@ Add a value to `projects.json` when you have it, then run `py scripts/render.py`
 
 ## 4. Before the exam and until February 2027
 
+- Read the two reworded key results (Build-A-Replication and Build-A-Case) and the short card lines on the home page once; change `summary` or `result` in `projects.json` if a word is not yours, then run `py scripts/render.py`.
+- If a live site changes, re-make its images with `py scripts/visuals.py <slug>` and look at them before committing.
+- The interview simulator has only its start screen, because Start calls the paid API. If you want a feedback screen, take it yourself from one real interview with no personal data.
+
 - The two Streamlit apps (policy assistant, P-card audit) fall asleep and show a wake-up screen. Open them the day before the exam.
 - AI interview simulator: SUBMISSION.md there still lacks your two real transcripts.
 - When Sycophancy and Trendslop finish, change `"status": "In progress"` and fill in `ai`, `checked`, `result`, `cost` in `projects.json`, then run `py scripts/render.py`.

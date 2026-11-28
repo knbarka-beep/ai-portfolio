@@ -19,9 +19,22 @@ Add one entry to `projects.json` (id, section, group for course work, title, sta
 ## Why the cards are rendered into the HTML, not by JavaScript
 
 - The content is in the page itself, so it shows with JavaScript off, in reader mode, to search engines and link previews, and in `curl`. Before, a visitor without JavaScript saw "Loading projects…".
-- `projects.json` stays the one source. `scripts/render.py` (Python standard library only) writes the cards between `<!-- render:start -->` and `<!-- render:end -->` in `index.html` and `case.html`.
+- `projects.json` stays the one source. `scripts/render.py` (Python standard library only) writes the home cards between `<!-- render:start -->` and `<!-- render:end -->` in `index.html`, and writes every page in `projects/` in full.
 - The generated HTML is committed, so Vercel serves plain files with no build step. If someone edits `projects.json` and forgets to render, `py scripts/render.py --check` fails, and a GitHub Action runs that check on every push.
-- The two private-app cases are now one page, `case.html`, with an anchor per app (`case.html#bajerbanken`).
+- Each project, including the two private apps, has its own page at `projects/<slug>.html`. Old links to `case.html#bajerbanken` and `#gnier` still work: the part after `#` never reaches the server, so `case.html` uses two lines of JavaScript to forward them, and shows both links for anyone without JavaScript.
+
+## Why a gallery home page with one page per project
+
+- The home page had grown into 20 long cards. A reader now sees every project at a glance (image, title, one line, tags) and clicks into the one they care about.
+- Every detail page has the same order: problem, what I built, how AI was used, how it was checked, key result, cost, links, status, then screens. Previous and next links let an examiner read them in a row.
+- The images are real: screenshots of the live sites taken with Playwright (`scripts/visuals.py`), the projects' own charts, and the approved demo screens of the private apps. Reports without a site get a plain typographic cover with one figure from their result. No AI-generated or stock images.
+- I left screens out where taking them would cost money or show personal data: the interview simulator's Start button calls the paid API, and a P-card search would show real cardholder names.
+
+## How the numbers were checked (28.11.2026)
+
+Every key result and cover figure was compared with the project's own report, README, LOG or result files. Two were reworded:
+- Build-A-Replication: the card said "91,5 % before, 95,4 % after". Those were the fake-cutoff column, not a before/after effect. The report's result is that the fake 2010 cutoff changed accuracy by −0,7 percentage points [−1,7; 0,0] on 297 paired items; plain recall was 91,5 % (1990-2010) and 94,6 % (2011 to June 2026). The 70 % to 10 % is for large firms only, now stated.
+- Build-A-Case: the cover showed "AUC 0,461". The case's own summary leads with screening: my matcher and the professional engine both found all 20 sanctioned customers among 200 with 7 false alarms. That is now the cover figure; the leak story (0,813 to 0,461) stays in the key result.
 
 ## How push-to-deploy works
 
@@ -34,7 +47,7 @@ Add one entry to `projects.json` (id, section, group for course work, title, sta
 
 - **What is the common thread?** AI builds and drafts; something independent checks it: a script without AI, an answer key fixed before the run, or me.
 - **How do you know the numbers on the site are true?** Every figure is copied from the project's own README, LOG or report. PROJECTS.md lists the source per project; anything not stated there says "missing".
-- **"Each project says how it was checked", really?** Every card has a "How it was checked" line taken from that project's tests, evaluation scripts or logs. Where the files show no check (Pokémon evolve) the card says "Not documented" instead of inventing one.
+- **"Each project says how it was checked", really?** Every card has a "How it was checked" line taken from that project's tests, evaluation scripts or logs. For Pokémon evolve the files showed no check, so it said "Not documented" until Knut confirmed the hand testing on 28.11.2026.
 - **Which project are you proudest of?** Variance Cockpit or the AML queue: the AI output is measured against planted truth with rules set before the run, and the weak results are reported.
 - **What did the AI get wrong?** Invoice extraction: a cheap model invented a discount to make the sums work. Startup runway: it rounded numbers wrongly. Variance Cockpit v1 and v2 had look-ahead that inflated scores.
 - **What would you not trust AI with?** Closing AML cases or approving drafts without review; it should order the queue, not decide.
