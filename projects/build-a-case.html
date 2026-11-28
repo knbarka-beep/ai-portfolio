@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build-A-Case: sanctions screening | Knut Barka, AI projects</title>
+<meta name="description" content="A teaching case on fuzzy sanctions screening with synthetic customers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e6e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-inner">
+  <a class="brand" href="../index.html">Knut Barka</a>
+  <a href="../index.html#finance" class="hide-sm">Finance tools</a>
+  <a href="../index.html#course" class="hide-sm">Course work</a>
+  <a href="../index.html#private" class="hide-sm">Private apps</a>
+  <a href="../how-i-work.html">How I work with AI</a>
+</div></header>
+<main id="main" class="detail">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> › </span><a href="../index.html#course">Course work</a><span aria-hidden="true"> › </span><a href="../index.html#assignment-2">Assignment 2</a></nav>
+<div class="page-head">
+  <span class="status done">Done</span>
+  <h1>Build-A-Case: sanctions screening</h1>
+  <p class="lead">A teaching case on screening customers against the public EU sanctions list with fuzzy matching. All customers are synthetic.</p>
+  <ul class="chips" aria-label="Tools"><li>Python</li><li>RapidFuzz</li><li>Docker</li><li>yente</li><li>Cloudflare Workers</li></ul>
+  
+</div>
+<p class="keyfig"><strong>20 of 20</strong> <span>sanctioned customers found among 200, with 7 false alarms</span></p>
+<div class="prose">
+  <h2>The problem</h2><p>Exact name checks let sanctioned people through and loose ones bury staff in false alarms.</p>
+  <h2>What I built</h2><p>A teaching case: fuzzy name matching against the public EU sanctions list with synthetic customers, an LLM second review, a local screening engine (yente) in Docker and a follow-up server.</p>
+  <h2>How AI was used</h2><p>An LLM is tested as a second reviewer with and without a written policy, next to a professional open-source engine run locally in Docker.</p>
+  <h2>How it was checked</h2><p>Scripts score the matcher and the LLM against an answer key; the LLM ran three times per prompt to test consistency. A leak check on the follow-up design and a robustness test on new name variants.</p>
+  <h2>Key result</h2><p>My matcher and a professional screening engine both found all 20 sanctioned customers among 200, with 7 false alarms. My first follow-up design leaked the answer (AUC 0,813); I rebuilt it (AUC 0,461) and kept the weaker result, because the better one came from the leak.</p>
+  <h2>Cost</h2><p>USD 0 (Gemini free tier); USD 0,07 at list price for all 294 calls</p>
+  
+  <h2>Status</h2><p>Done</p>
+</div>
+
+<p class="back"><a href="../index.html#assignment-2"><span aria-hidden="true">‹&nbsp;</span>Back to Assignment 2</a></p>
+<nav class="prevnext" aria-label="More projects"><a class="prev" href="cx-report.html"><span>Previous</span>Monthly customer experience report</a><a class="next" href="teach-the-assistant.html"><span>Next</span>Teach the Assistant</a></nav>
+</main>
+<footer>
+  <span>Knut Barka</span>
+  <a href="../how-i-work.html">How I work with AI</a>
+  <a href="https://knutbarka.vercel.app" rel="noopener">CV site</a>
+  <span>No cookies, no tracking.</span>
+</footer>
+</body>
+</html>

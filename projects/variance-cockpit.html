@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variance Cockpit | Knut Barka, AI projects</title>
+<meta name="description" content="Budget against actual, with an AI-drafted comment on every significant variance.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e6e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-inner">
+  <a class="brand" href="../index.html">Knut Barka</a>
+  <a href="../index.html#finance" class="hide-sm">Finance tools</a>
+  <a href="../index.html#course" class="hide-sm">Course work</a>
+  <a href="../index.html#private" class="hide-sm">Private apps</a>
+  <a href="../how-i-work.html">How I work with AI</a>
+</div></header>
+<main id="main" class="detail">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> › </span><a href="../index.html#finance">Finance tools</a></nav>
+<div class="page-head">
+  <span class="status live">Live</span>
+  <h1>Variance Cockpit</h1>
+  <p class="lead">A month-end close dashboard for budget against actual, where AI drafts a comment on each significant variance and the drafts are reviewed.</p>
+  <ul class="chips" aria-label="Tools"><li>Python</li><li>DuckDB</li><li>SQL</li><li>Next.js</li><li>Gemini</li><li>Claude Code</li></ul>
+  <div class="links"><a href="https://variance-cockpit.vercel.app" rel="noopener">Open the dashboard<span aria-hidden="true">&nbsp;›</span></a><a href="https://github.com/knbarka-beep/variance-cockpit" rel="noopener">Code<span aria-hidden="true">&nbsp;›</span></a></div>
+</div>
+<img class="hero-shot" src="../img/projects/variance-cockpit/cover.webp" alt="" width="1200" height="750">
+<div class="prose">
+  <h2>The problem</h2><p>At month-end close a controller must explain every large gap between budget and actual, and most of the time goes into finding the supplier or invoice behind it.</p>
+  <h2>What I built</h2><p>Budget against actual dashboard for a fictional manufacturer, with an AI draft comment per significant variance, an EBITDA bridge and drill-down to ledger lines.</p>
+  <h2>How AI was used</h2><p>Gemini drafts one comment per significant variance, never seeing later months. Claude suggests a review status for each draft.</p>
+  <h2>How it was checked</h2><p>A script without AI checks every figure in every draft against the input (71 of 71 pass). Drafts are scored against six planted events, and I checked a random sample of 18 of Claude&#x27;s review statuses, fixed before I looked.</p>
+  <h2>Key result</h2><p>71 of 71 drafts pass the figure check. The right cause in 12 of 15 planted event months. I agreed with Claude&#x27;s review on 16 of 18 sampled drafts.</p>
+  <h2>Cost</h2><p>Gemini free tier, no charge</p>
+  
+  <h2>Status</h2><p>Live</p>
+</div>
+<h2>Screens</h2><div class="shots"><figure><img src="../img/projects/variance-cockpit/bridge.webp" alt="EBITDA bridge, the significant variances with their AI review status, and the AI quality panel for all 71 drafts" loading="lazy" width="1440" height="900"><figcaption>EBITDA bridge, the significant variances with their AI review status, and the AI quality panel for all 71 drafts</figcaption></figure></div>
+<p class="back"><a href="../index.html#finance"><span aria-hidden="true">‹&nbsp;</span>Back to Finance tools</a></p>
+<nav class="prevnext" aria-label="More projects"><span></span><a class="next" href="startup-runway.html"><span>Next</span>Startup runway</a></nav>
+</main>
+<footer>
+  <span>Knut Barka</span>
+  <a href="../how-i-work.html">How I work with AI</a>
+  <a href="https://knutbarka.vercel.app" rel="noopener">CV site</a>
+  <span>No cookies, no tracking.</span>
+</footer>
+</body>
+</html>

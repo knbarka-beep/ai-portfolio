@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-card audit | Knut Barka, AI projects</title>
+<meta name="description" content="Control and fraud tests in SQL on 489.178 purchasing-card transactions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e6e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-inner">
+  <a class="brand" href="../index.html">Knut Barka</a>
+  <a href="../index.html#finance" class="hide-sm">Finance tools</a>
+  <a href="../index.html#course" class="hide-sm">Course work</a>
+  <a href="../index.html#private" class="hide-sm">Private apps</a>
+  <a href="../how-i-work.html">How I work with AI</a>
+</div></header>
+<main id="main" class="detail">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> › </span><a href="../index.html#course">Course work</a><span aria-hidden="true"> › </span><a href="../index.html#assignment-1">Assignment 1</a></nav>
+<div class="page-head">
+  <span class="status live">Live</span>
+  <h1>P-card audit</h1>
+  <p class="lead">Control and fraud tests in SQL on 489.178 public university purchasing-card transactions, with a site where Gemini turns a question into read-only SQL.</p>
+  <ul class="chips" aria-label="Tools"><li>SQL</li><li>Python</li><li>Gemini</li><li>Streamlit</li></ul>
+  <div class="links"><a href="https://osu-pcard-audit.streamlit.app/" rel="noopener">Open the app<span aria-hidden="true">&nbsp;›</span></a><a href="https://github.com/knbarka-beep/pcards-audit" rel="noopener">Code<span aria-hidden="true">&nbsp;›</span></a></div><p class="note">Streamlit may show a sleep screen first; it wakes in about a minute.</p>
+</div>
+<img class="hero-shot" src="../img/projects/pcards-audit/cover.webp" alt="" width="1200" height="750">
+<div class="prose">
+  <h2>The problem</h2><p>Test 489.178 university purchasing-card transactions for control breaches and fraud signs.</p>
+  <h2>What I built</h2><p>Fourteen control tests and eight fraud tests in SQL, and a Streamlit site where Gemini turns a plain-English question into read-only SQL.</p>
+  <h2>How AI was used</h2><p>First version built with Claude. On the site, Gemini turns a plain-English question into SQL.</p>
+  <h2>How it was checked</h2><p>By hand: I ran and reviewed every SQL query. The question-to-SQL tab can only read the data.</p>
+  <h2>Key result</h2><p>Adding domain hints to the prompt fixed an incomplete answer: 4 of 16 hotel transactions found before, 16 of 16 after.</p>
+  <h2>Cost</h2><p>USD 0 extra (Gemini free tier)</p>
+  
+  <h2>Status</h2><p>Live</p>
+</div>
+<h2>Screens</h2><div class="shots"><figure><img src="../img/projects/pcards-audit/ask.webp" alt="The Ask the database tab, where Gemini writes read-only SQL" loading="lazy" width="1440" height="900"><figcaption>The Ask the database tab, where Gemini writes read-only SQL</figcaption></figure></div>
+<p class="back"><a href="../index.html#assignment-1"><span aria-hidden="true">‹&nbsp;</span>Back to Assignment 1</a></p>
+<nav class="prevnext" aria-label="More projects"><a class="prev" href="policy-assistant.html"><span>Previous</span>Company policy assistant</a><a class="next" href="invoice-extraction.html"><span>Next</span>Invoice extraction</a></nav>
+</main>
+<footer>
+  <span>Knut Barka</span>
+  <a href="../how-i-work.html">How I work with AI</a>
+  <a href="https://knutbarka.vercel.app" rel="noopener">CV site</a>
+  <span>No cookies, no tracking.</span>
+</footer>
+</body>
+</html>

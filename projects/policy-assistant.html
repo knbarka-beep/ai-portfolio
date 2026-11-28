@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company policy assistant | Knut Barka, AI projects</title>
+<meta name="description" content="Answers questions about 98 company policies, comparing three methods.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e6e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-inner">
+  <a class="brand" href="../index.html">Knut Barka</a>
+  <a href="../index.html#finance" class="hide-sm">Finance tools</a>
+  <a href="../index.html#course" class="hide-sm">Course work</a>
+  <a href="../index.html#private" class="hide-sm">Private apps</a>
+  <a href="../how-i-work.html">How I work with AI</a>
+</div></header>
+<main id="main" class="detail">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> › </span><a href="../index.html#course">Course work</a><span aria-hidden="true"> › </span><a href="../index.html#assignment-1">Assignment 1</a></nav>
+<div class="page-head">
+  <span class="status live">Live</span>
+  <h1>Company policy assistant</h1>
+  <p class="lead">Answers questions about 98 company policies with three methods and compares them: keyword rules, an LLM with every policy, and an LLM with a vector index.</p>
+  <ul class="chips" aria-label="Tools"><li>Python</li><li>Gemini</li><li>Streamlit</li><li>Slack bot</li></ul>
+  <div class="links"><a href="https://policy-assistant-knut.streamlit.app/" rel="noopener">Open the app<span aria-hidden="true">&nbsp;›</span></a><a href="https://github.com/knbarka-beep/policy-assistant" rel="noopener">Code<span aria-hidden="true">&nbsp;›</span></a></div><p class="note">Streamlit may show a sleep screen first; it wakes in about a minute.</p>
+</div>
+<img class="hero-shot" src="../img/projects/policy-assistant/cover.webp" alt="" width="1200" height="750">
+<div class="prose">
+  <h2>The problem</h2><p>Answer employee questions from 98 company policies without inventing answers.</p>
+  <h2>What I built</h2><p>Three methods compared (keyword rules, LLM with all policies, LLM with a vector index), a Streamlit site and a Slack bot.</p>
+  <h2>How AI was used</h2><p>Three methods compared: keyword rules, Gemini with every policy in the prompt, and Gemini with a vector index. Built with Claude.</p>
+  <h2>How it was checked</h2><p>evaluate.py scores each method on 26 test questions with the expected policy written down. An answer counts as unsupported if it cites no real policy or states a number that is not in it.</p>
+  <h2>Key result</h2><p>Both LLM methods found the right policy for 20 of 20 answerable questions and declined all 6 uncovered ones. The vector index used about 87 % fewer tokens.</p>
+  <h2>Cost</h2><p>USD 0 (Gemini free tier)</p>
+  
+  <h2>Status</h2><p>Live</p>
+</div>
+<h2>Screens</h2><div class="shots"><figure><img src="../img/projects/policy-assistant/comparison.webp" alt="The written comparison of the three methods above the results tables" loading="lazy" width="1440" height="900"><figcaption>The written comparison of the three methods above the results tables</figcaption></figure></div>
+<p class="back"><a href="../index.html#assignment-1"><span aria-hidden="true">‹&nbsp;</span>Back to Assignment 1</a></p>
+<nav class="prevnext" aria-label="More projects"><a class="prev" href="pokemon-evolve.html"><span>Previous</span>Pokémon evolve</a><a class="next" href="pcards-audit.html"><span>Next</span>P-card audit</a></nav>
+</main>
+<footer>
+  <span>Knut Barka</span>
+  <a href="../how-i-work.html">How I work with AI</a>
+  <a href="https://knutbarka.vercel.app" rel="noopener">CV site</a>
+  <span>No cookies, no tracking.</span>
+</footer>
+</body>
+</html>

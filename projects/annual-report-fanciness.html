@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annual report fanciness and profit | Knut Barka, AI projects</title>
+<meta name="description" content="A vision model scores annual report design; the score is regressed on profit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e6e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-inner">
+  <a class="brand" href="../index.html">Knut Barka</a>
+  <a href="../index.html#finance" class="hide-sm">Finance tools</a>
+  <a href="../index.html#course" class="hide-sm">Course work</a>
+  <a href="../index.html#private" class="hide-sm">Private apps</a>
+  <a href="../how-i-work.html">How I work with AI</a>
+</div></header>
+<main id="main" class="detail">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> › </span><a href="../index.html#course">Course work</a><span aria-hidden="true"> › </span><a href="../index.html#assignment-1">Assignment 1</a></nav>
+<div class="page-head">
+  <span class="status done">Done</span>
+  <h1>Annual report fanciness and profit</h1>
+  <p class="lead">A vision model scored how designed the annual reports of Copenhagen-listed companies look, and the score was regressed on net income.</p>
+  <ul class="chips" aria-label="Tools"><li>Python</li><li>Gemini</li><li>Regression</li></ul>
+  
+</div>
+<p class="keyfig"><strong>p = 0,064</strong> <span>n = 82; without Novo Nordisk p = 0,109</span></p><h2>From the project</h2><div class="shots"><figure><img src="../img/projects/annual-report-fanciness/regression.webp" alt="Excel regression output: net income on fanciness score, n = 82" loading="lazy" width="1302" height="586"><figcaption>Excel regression output: net income on fanciness score, n = 82</figcaption></figure></div>
+<div class="prose">
+  <h2>The problem</h2><p>Is a more designed annual report linked to higher profit?</p>
+  <h2>What I built</h2><p>Gemini vision model scored reports of 82 Copenhagen-listed companies on a five-level rubric; net income regressed on the score.</p>
+  <h2>How AI was used</h2><p>Gemini scored seven page images per report against a fixed five-level rubric.</p>
+  <h2>How it was checked</h2><p>I rescored the first ten reports with the same model (9 of 10 identical), re-ran the regression without the largest company, and a script checked each PDF was the right year&#x27;s annual report.</p>
+  <h2>Key result</h2><p>3.336 mio. DKK more net income per fanciness point (p = 0,064, n = 82). Without Novo Nordisk it falls to 896 mio. DKK (p = 0,109), so the effect rests on one company.</p>
+  <h2>Cost</h2><p>USD 0 (Gemini free tier)</p>
+  
+  <h2>Status</h2><p>Done</p>
+</div>
+
+<p class="back"><a href="../index.html#assignment-1"><span aria-hidden="true">‹&nbsp;</span>Back to Assignment 1</a></p>
+<nav class="prevnext" aria-label="More projects"><a class="prev" href="ml-case.html"><span>Previous</span>Machine learning case: sheep, shelves and overbooking</a><a class="next" href="examstudio.html"><span>Next</span>ExamStudio</a></nav>
+</main>
+<footer>
+  <span>Knut Barka</span>
+  <a href="../how-i-work.html">How I work with AI</a>
+  <a href="https://knutbarka.vercel.app" rel="noopener">CV site</a>
+  <span>No cookies, no tracking.</span>
+</footer>
+</body>
+</html>

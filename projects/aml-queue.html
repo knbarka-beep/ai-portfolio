@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AML alert queue | Knut Barka, AI projects</title>
+<meta name="description" content="Rules flag suspicious transfers, AI drafts the case note, an analyst decides.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e6e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-inner">
+  <a class="brand" href="../index.html">Knut Barka</a>
+  <a href="../index.html#finance" class="hide-sm">Finance tools</a>
+  <a href="../index.html#course" class="hide-sm">Course work</a>
+  <a href="../index.html#private" class="hide-sm">Private apps</a>
+  <a href="../how-i-work.html">How I work with AI</a>
+</div></header>
+<main id="main" class="detail">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> › </span><a href="../index.html#finance">Finance tools</a></nav>
+<div class="page-head">
+  <span class="status live">Live</span>
+  <h1>AML alert queue</h1>
+  <p class="lead">A compliance queue for a fictional payment company: rules flag suspicious transfers, AI drafts a case note and suggests a next step, an analyst decides.</p>
+  <ul class="chips" aria-label="Tools"><li>Python</li><li>DuckDB</li><li>SQL</li><li>Next.js</li><li>Claude API</li><li>Claude Code</li></ul>
+  <div class="links"><a href="https://lysbro-aml.vercel.app" rel="noopener">Open the dashboard<span aria-hidden="true">&nbsp;›</span></a><a href="https://github.com/knbarka-beep/aml-queue" rel="noopener">Code<span aria-hidden="true">&nbsp;›</span></a></div>
+</div>
+<img class="hero-shot" src="../img/projects/aml-queue/cover.webp" alt="" width="1200" height="750">
+<div class="prose">
+  <h2>The problem</h2><p>Rules flag many transfers that turn out to be ordinary, and analysts read every case.</p>
+  <h2>What I built</h2><p>Compliance dashboard: six SQL rules raise cases, AI drafts a case note and suggests escalate or close, an analyst decides.</p>
+  <h2>How AI was used</h2><p>Claude Haiku drafts each case note without names or later data and suggests escalate or close. An analyst decides.</p>
+  <h2>How it was checked</h2><p>check_summaries.py checks every number and date in each note. evaluate.py scores the suggestions against 30 planted suspicious customers. A test fails if any script but the two allowed ones reads the answer key.</p>
+  <h2>Key result</h2><p>The rules caught 27 of 30 planted customers. The AI suggested escalating 30 of 34 truly suspicious cases, so it is used to order the queue, not to close cases.</p>
+  <h2>Cost</h2><p>USD 0,15 for the full run, about USD 0,16 in total</p>
+  
+  <h2>Status</h2><p>Live</p>
+</div>
+<h2>Screens</h2><div class="shots"><figure><img src="../img/projects/aml-queue/case.webp" alt="An opened case with its counterparty network" loading="lazy" width="1440" height="900"><figcaption>An opened case with its counterparty network</figcaption></figure><figure><img src="../img/projects/aml-queue/rules.webp" alt="Precision per rule and the AI suggestion against what was planted" loading="lazy" width="1440" height="900"><figcaption>Precision per rule and the AI suggestion against what was planted</figcaption></figure></div>
+<p class="back"><a href="../index.html#finance"><span aria-hidden="true">‹&nbsp;</span>Back to Finance tools</a></p>
+<nav class="prevnext" aria-label="More projects"><a class="prev" href="startup-runway.html"><span>Previous</span>Startup runway</a><a class="next" href="pokemon-evolve.html"><span>Next</span>Pokémon evolve</a></nav>
+</main>
+<footer>
+  <span>Knut Barka</span>
+  <a href="../how-i-work.html">How I work with AI</a>
+  <a href="https://knutbarka.vercel.app" rel="noopener">CV site</a>
+  <span>No cookies, no tracking.</span>
+</footer>
+</body>
+</html>

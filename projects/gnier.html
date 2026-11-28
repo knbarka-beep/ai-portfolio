@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gnier | Knut Barka, AI projects</title>
+<meta name="description" content="My own shopping app: real offers flagged, dinners priced, one list.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e6e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-inner">
+  <a class="brand" href="../index.html">Knut Barka</a>
+  <a href="../index.html#finance" class="hide-sm">Finance tools</a>
+  <a href="../index.html#course" class="hide-sm">Course work</a>
+  <a href="../index.html#private" class="hide-sm">Private apps</a>
+  <a href="../how-i-work.html">How I work with AI</a>
+</div></header>
+<main id="main" class="detail">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> › </span><a href="../index.html#private">Private apps</a></nav>
+<div class="page-head">
+  <span class="status in-use">In use</span>
+  <h1>Gnier</h1>
+  <p class="lead">My own shopping app: daily prices from two Danish supermarket chains, real offers flagged, dinners priced and one shopping list.</p>
+  <ul class="chips" aria-label="Tools"><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>Supabase</li><li>Vercel Cron</li><li>Claude Haiku</li></ul>
+  
+</div>
+<img class="hero-shot" src="../img/projects/gnier/cover.webp" alt="" width="1200" height="750">
+<div class="prose">
+  <h2>The problem</h2><p>Weekly offer papers show many discounts, but not which ones are real bargains on the things I actually buy, or what to cook from them.</p>
+  <h2>What I built</h2><ul><li>Fetches prices every day and calls something an offer only when it is at least 10 % below the normal price.</li><li>Shows unit price, discount and protein per 10 kr for each product.</li><li>Prices dishes from current prices and builds one shopping list grouped by store.</li><li>Alerts me when a product I buy every week is on offer.</li></ul>
+  <h2>How AI was used</h2><p>Built with Claude Code. Inside the app, Claude Haiku only writes recipes. It never states a price: all money maths is done in SQL, and every model answer is validated against a schema before it is used. AI calls are capped per day and logged.</p>
+  <h2>How it was checked</h2><p>Vitest tests with the AI mocked. Every model answer is validated against a schema and its ingredients re-checked in SQL; prices are never taken from the model.</p>
+  
+  <h2>Cost</h2><p>About USD 0,80 in AI API calls (my estimate)</p>
+  <h2>Security and privacy</h2><ul><li>One user. Sign-ups are switched off and only one email address can log in.</li><li>Every page except login redirects to the login page without a session.</li><li>Keys live in the hosting provider&#x27;s settings, never in the code.</li><li>Screenshots come from a design preview with invented products and prices.</li></ul><p>There is no public link and no sign-up: the app holds real people's data, so this page shows a demo made with invented data instead.</p>
+  <h2>Status</h2><p>In use</p>
+</div>
+<h2>Demo</h2><p class="note">Screens from the app&#x27;s own design preview, which renders the real views with invented products and prices. Store names are shown as Kæde A and Kæde B. The animation steps through these screenshots; it is not a screen recording.</p><div class="gallery"><figure><img src="../img/projects/gnier/uge.webp" alt="This week&#x27;s sharpest offers, with unit price and discount" loading="lazy" width="780" height="1688"><figcaption>This week&#x27;s sharpest offers, with unit price and discount</figcaption></figure><figure><img src="../img/projects/gnier/vare.webp" alt="Product sheet with price history" loading="lazy" width="780" height="1688"><figcaption>Product sheet with price history</figcaption></figure><figure><img src="../img/projects/gnier/mad.webp" alt="Dish ideas priced from this week&#x27;s offers" loading="lazy" width="780" height="1688"><figcaption>Dish ideas priced from this week&#x27;s offers</figcaption></figure><figure><img src="../img/projects/gnier/ret.webp" alt="A dish priced per portion, in dark mode" loading="lazy" width="780" height="1688"><figcaption>A dish priced per portion, in dark mode</figcaption></figure><figure><img src="../img/projects/gnier/liste.webp" alt="Shopping list grouped by store, with savings" loading="lazy" width="780" height="1688"><figcaption>Shopping list grouped by store, with savings</figcaption></figure></div><div class="gif"><figure><img src="../img/projects/gnier/demo.gif" alt="A tour of the five main screens, one after another" loading="lazy" width="320" height="692"><figcaption>A tour of the five main screens, one after another</figcaption></figure></div>
+<p class="back"><a href="../index.html#private"><span aria-hidden="true">‹&nbsp;</span>Back to Private apps</a></p>
+<nav class="prevnext" aria-label="More projects"><a class="prev" href="bajerbanken.html"><span>Previous</span>Bajerbanken</a></nav>
+</main>
+<footer>
+  <span>Knut Barka</span>
+  <a href="../how-i-work.html">How I work with AI</a>
+  <a href="https://knutbarka.vercel.app" rel="noopener">CV site</a>
+  <span>No cookies, no tracking.</span>
+</footer>
+</body>
+</html>
