@@ -130,3 +130,5 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 footer { max-width: var(--max); margin: 80px auto 0; padding: 28px 20px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 footer a { color: var(--muted); }
 .error { color: var(--muted); }
+section.case { padding: 48px 0 24px; scroll-margin-top: 60px; border-top: 1px solid var(--line); }
+.prose h3 { font-size: 22px; margin: 32px 0 10px; }

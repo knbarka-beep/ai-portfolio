@@ -3,3 +3,5 @@
 .env*
 .vercel
 screenshots
+scripts
+.github

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case | Knut Barka, AI projects</title>
+<title>Private apps | Knut Barka, AI projects</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e6e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -14,12 +14,45 @@
   <a href="index.html#private" class="hide-sm">Private apps</a>
   <a href="how-i-work.html">How I work with AI</a>
 </div></header>
-<main id="main"><div id="case" aria-live="polite"><p class="note" style="padding-top:72px">Loading…</p></div></main>
+<main id="main">
+<div class="page-head"><p class="eyebrow">Private apps</p><h1>Two apps I use myself</h1><p class="lead">They hold real people's data, so there is no public link. Each case shows the problem, what the app does, how I used AI and demo screens made with invented data.</p></div>
+<!-- render:start -->
+<p class="pill-links"><a class="btn ghost" href="#bajerbanken">Bajerbanken</a><a class="btn ghost" href="#gnier">Gnier</a></p>
+<section class="case" id="bajerbanken" aria-labelledby="h-bajerbanken">
+  <h2 id="h-bajerbanken">Bajerbanken</h2><p class="lead">A private app where a group of friends logs beers toward a shared goal of 10.000.</p><ul class="chips" aria-label="Tools"><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>Supabase</li><li>Vercel</li></ul>
+  <div class="prose">
+    <h3>The problem</h3><p>My friends and I have a challenge to drink 10.000 beers together and see who drinks what. At first we posted everything in a Messenger group, a photo of each beer with its number, and it quickly got messy. So I built an app that keeps the count, the overviews and the leaderboard in one place. It was mostly about taking something chaotic and making it tidy and visual: you can take a dual photo with the front and back camera at once, and we can see how many of each beer we have drunk.</p>
+    <h3>What it does</h3><ul><li>One photo per post, with how many beers and who drank them.</li><li>A shared feed, leaderboards, streaks and milestones.</li><li>Monthly polls, an automatic weekly recap and a group chat.</li><li>Installs on a phone home screen and sends notifications.</li></ul>
+    <h3>How I used AI</h3><p>I built it with Claude Code under a CLAUDE.md that sets the rules: stop after each finished slice, let me test, and never push or deploy by itself. I run the database migrations and the push myself. Database tests run the real migrations on a local Postgres with hand-worked answers.</p>
+    <h3>How it was checked</h3><p>Unit tests and database tests that run the real migrations on a local Postgres against hand-worked answers. I test every slice by hand before it ships.</p>
+    <h3>Security and privacy</h3><ul><li>Every table has row-level security, so a member only sees their own groups.</li><li>Permissions are revoked by default and granted back column by column.</li><li>Invite codes are long random strings, and an admin can rotate them.</li><li>No analytics, no ads and no AI features in the app.</li></ul>
+    <p>There is no public link and no sign-up: the app holds real people's data, so this page shows a demo instead.</p>
+    <h3>Demo</h3><p class="note">Captured from a copy of the app running on my laptop against a local database with an invented group, invented nicknames and placeholder photos. No real data was used.</p>
+  </div>
+  <div class="gallery"><figure><img src="img/bajerbanken/feed.webp" alt="The feed: today&#x27;s count, who is out tonight and the latest post" loading="lazy" width="780" height="1688"><figcaption>The feed: today&#x27;s count, who is out tonight and the latest post</figcaption></figure><figure><img src="img/bajerbanken/leaderboard.webp" alt="Leaderboard for the week" loading="lazy" width="780" height="1688"><figcaption>Leaderboard for the week</figcaption></figure><figure><img src="img/bajerbanken/chat.webp" alt="Group chat" loading="lazy" width="780" height="1688"><figcaption>Group chat</figcaption></figure><figure><img src="img/bajerbanken/profile.webp" alt="Profile with streaks and an estimate of money spent" loading="lazy" width="780" height="1688"><figcaption>Profile with streaks and an estimate of money spent</figcaption></figure><figure><img src="img/bajerbanken/groups.webp" alt="Groups page with invite and settings" loading="lazy" width="780" height="1688"><figcaption>Groups page with invite and settings</figcaption></figure></div>
+  <div class="gif"><figure><img src="img/bajerbanken/demo.gif" alt="A short walk through the feed, leaderboard, chat and profile" loading="lazy" width="320" height="692"><figcaption>A short walk through the feed, leaderboard, chat and profile</figcaption></figure></div>
+</section>
+<section class="case" id="gnier" aria-labelledby="h-gnier">
+  <h2 id="h-gnier">Gnier</h2><p class="lead">My own shopping app: daily prices from two Danish supermarket chains, real offers flagged, dinners priced and one shopping list.</p><ul class="chips" aria-label="Tools"><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>Supabase</li><li>Vercel Cron</li><li>Claude Haiku</li></ul>
+  <div class="prose">
+    <h3>The problem</h3><p>Weekly offer papers show many discounts, but not which ones are real bargains on the things I actually buy, or what to cook from them.</p>
+    <h3>What it does</h3><ul><li>Fetches prices every day and calls something an offer only when it is at least 10 % below the normal price.</li><li>Shows unit price, discount and protein per 10 kr for each product.</li><li>Prices dishes from current prices and builds one shopping list grouped by store.</li><li>Alerts me when a product I buy every week is on offer.</li></ul>
+    <h3>How I used AI</h3><p>Built with Claude Code. Inside the app, Claude Haiku only writes recipes. It never states a price: all money maths is done in SQL, and every model answer is validated against a schema before it is used. AI calls are capped per day and logged.</p>
+    <h3>How it was checked</h3><p>Vitest tests with the AI mocked. Every model answer is validated against a schema and its ingredients re-checked in SQL; prices are never taken from the model.</p>
+    <h3>Security and privacy</h3><ul><li>One user. Sign-ups are switched off and only one email address can log in.</li><li>Every page except login redirects to the login page without a session.</li><li>Keys live in the hosting provider&#x27;s settings, never in the code.</li><li>Screenshots come from a design preview with invented products and prices.</li></ul>
+    <p>There is no public link and no sign-up: the app holds real people's data, so this page shows a demo instead.</p>
+    <h3>Demo</h3><p class="note">Screens from the app&#x27;s own design preview, which renders the real views with invented products and prices. Store names are shown as Kæde A and Kæde B. The animation steps through these screenshots; it is not a screen recording.</p>
+  </div>
+  <div class="gallery"><figure><img src="img/gnier/uge.webp" alt="This week&#x27;s sharpest offers, with unit price and discount" loading="lazy" width="780" height="1688"><figcaption>This week&#x27;s sharpest offers, with unit price and discount</figcaption></figure><figure><img src="img/gnier/vare.webp" alt="Product sheet with price history" loading="lazy" width="780" height="1688"><figcaption>Product sheet with price history</figcaption></figure><figure><img src="img/gnier/mad.webp" alt="Dish ideas priced from this week&#x27;s offers" loading="lazy" width="780" height="1688"><figcaption>Dish ideas priced from this week&#x27;s offers</figcaption></figure><figure><img src="img/gnier/ret.webp" alt="A dish priced per portion, in dark mode" loading="lazy" width="780" height="1688"><figcaption>A dish priced per portion, in dark mode</figcaption></figure><figure><img src="img/gnier/liste.webp" alt="Shopping list grouped by store, with savings" loading="lazy" width="780" height="1688"><figcaption>Shopping list grouped by store, with savings</figcaption></figure></div>
+  <div class="gif"><figure><img src="img/gnier/demo.gif" alt="A tour of the five main screens, one after another" loading="lazy" width="320" height="692"><figcaption>A tour of the five main screens, one after another</figcaption></figure></div>
+</section>
+<!-- render:end -->
+<p style="margin-top:40px"><a href="index.html#private">‹ Back to all projects</a></p>
+</main>
 <footer>
   <span>Knut Barka</span>
   <a href="index.html">All projects</a>
   <a href="https://knutbarka.vercel.app" rel="noopener">CV site</a>
 </footer>
-<script src="assets/app.js" defer></script>
 </body>
 </html>

@@ -28,7 +28,7 @@
       "title": "Variance Cockpit",
       "status": "Live",
       "summary": "A month-end close dashboard for budget against actual, where AI drafts a comment on each significant variance and the drafts are reviewed.",
-      "ai": "Gemini drafts one comment per variance, never seeing later months. A script checks every number against the input, drafts are scored against six planted events, and I checked a random sample of Claude's review that was fixed before I looked.",
+      "ai": "Gemini drafts one comment per significant variance, never seeing later months. Claude suggests a review status for each draft.",
       "result": "71 of 71 drafts pass the figure check. The right cause in 12 of 15 planted event months. I agreed with Claude's review on 16 of 18 sampled drafts.",
       "cost": "Gemini free tier, no charge",
       "stack": [
@@ -48,7 +48,8 @@
           "label": "Code",
           "url": "https://github.com/knbarka-beep/variance-cockpit"
         }
-      ]
+      ],
+      "checked": "A script without AI checks every figure in every draft against the input (71 of 71 pass). Drafts are scored against six planted events, and I checked a random sample of 18 of Claude's review statuses, fixed before I looked."
     },
     {
       "id": "startup-runway",
@@ -56,7 +57,7 @@
       "title": "Startup runway",
       "status": "Live",
       "summary": "Cash, burn and runway for a fictional Danish SaaS startup, with scenario sliders and AI-drafted investor updates.",
-      "ai": "Claude drafts each monthly update from a fact sheet that holds only that month and earlier. A script without AI checks numbers, causes, structure and length. The retry rule and a USD 2,00 cost cap were fixed before the single run.",
+      "ai": "Claude drafts each monthly investor update from a fact sheet that holds only that month and earlier. The retry rule and a USD 2,00 cost cap were fixed before the single run.",
       "result": "6 of 12 drafts passed first time and 12 of 12 after retries. All 94 numbers in the kept drafts match the data.",
       "cost": "About USD 0,28 in total",
       "stack": [
@@ -76,7 +77,8 @@
           "label": "Code",
           "url": "https://github.com/knbarka-beep/startup-runway"
         }
-      ]
+      ],
+      "checked": "check_updates.py checks numbers, causes, structure and length of every draft without AI (all 94 numbers match). A test checks the web scenario engine gives the same cash as a Python copy, within EUR 1."
     },
     {
       "id": "aml-queue",
@@ -84,7 +86,7 @@
       "title": "AML alert queue",
       "status": "Live",
       "summary": "A compliance queue for a fictional payment company: rules flag suspicious transfers, AI drafts a case note and suggests a next step, an analyst decides.",
-      "ai": "Claude Haiku drafts each case note without names or later data. Every number and date is checked without AI, and the suggestions are scored against 30 planted suspicious customers with metrics written down before the run.",
+      "ai": "Claude Haiku drafts each case note without names or later data and suggests escalate or close. An analyst decides.",
       "result": "The rules caught 27 of 30 planted customers. The AI suggested escalating 30 of 34 truly suspicious cases, so it is used to order the queue, not to close cases.",
       "cost": "USD 0,15 for the full run, about USD 0,16 in total",
       "stack": [
@@ -104,7 +106,8 @@
           "label": "Code",
           "url": "https://github.com/knbarka-beep/aml-queue"
         }
-      ]
+      ],
+      "checked": "check_summaries.py checks every number and date in each note. evaluate.py scores the suggestions against 30 planted suspicious customers. A test fails if any script but the two allowed ones reads the answer key."
     },
     {
       "id": "pokemon-evolve",
@@ -131,7 +134,8 @@
           "label": "Code",
           "url": "https://github.com/knbarka-beep/pokemon-evolve"
         }
-      ]
+      ],
+      "checked": "Not documented."
     },
     {
       "id": "policy-assistant",
@@ -140,7 +144,7 @@
       "title": "Company policy assistant",
       "status": "Live",
       "summary": "Answers questions about 98 company policies with three methods and compares them: keyword rules, an LLM with every policy, and an LLM with a vector index.",
-      "ai": "Scored on 26 test questions. An answer counts as unsupported if it cites no real policy or states a number that is not in it.",
+      "ai": "Three methods compared: keyword rules, Gemini with every policy in the prompt, and Gemini with a vector index. Built with Claude.",
       "result": "Both LLM methods found the right policy for 20 of 20 answerable questions and declined all 6 uncovered ones. The vector index used about 87 % fewer tokens.",
       "cost": "USD 0 (Gemini free tier)",
       "stack": [
@@ -159,7 +163,8 @@
           "url": "https://github.com/knbarka-beep/policy-assistant"
         }
       ],
-      "note": "Streamlit may show a sleep screen first; it wakes in about a minute."
+      "note": "Streamlit may show a sleep screen first; it wakes in about a minute.",
+      "checked": "evaluate.py scores each method on 26 test questions with the expected policy written down. An answer counts as unsupported if it cites no real policy or states a number that is not in it."
     },
     {
       "id": "pcards-audit",
@@ -168,7 +173,7 @@
       "title": "P-card audit",
       "status": "Live",
       "summary": "Control and fraud tests in SQL on 489.178 public university purchasing-card transactions, with a site where Gemini turns a question into read-only SQL.",
-      "ai": "I ran and reviewed every query. The question-to-SQL tab can only read the data.",
+      "ai": "First version built with Claude. On the site, Gemini turns a plain-English question into SQL.",
       "result": "Adding domain hints to the prompt fixed an incomplete answer: 4 of 16 hotel transactions found before, 16 of 16 after.",
       "cost": "USD 0 extra (Gemini free tier)",
       "stack": [
@@ -187,7 +192,8 @@
           "url": "https://github.com/knbarka-beep/pcards-audit"
         }
       ],
-      "note": "Streamlit may show a sleep screen first; it wakes in about a minute."
+      "note": "Streamlit may show a sleep screen first; it wakes in about a minute.",
+      "checked": "By hand: I ran and reviewed every SQL query. The question-to-SQL tab can only read the data."
     },
     {
       "id": "invoice-extraction",
@@ -196,7 +202,7 @@
       "title": "Invoice extraction",
       "status": "Done",
       "summary": "Fifty invoices extracted with four methods, from plain rules to Claude Opus, and scored field by field against ground truth.",
-      "ai": "Every method scored on 700 cells. Errors were sorted by type, including figures the model changed or invented.",
+      "ai": "Four methods: plain rules, Gemini alone, Claude Opus, and a hybrid where Gemini only transcribes and Python does the arithmetic.",
       "result": "Gemini alone invented a discount to make the sums work. Letting it only transcribe while Python does the arithmetic took it from 30 to 47 fully correct invoices.",
       "cost": "USD 0 paid (free tier and subscription)",
       "stack": [
@@ -210,7 +216,8 @@
           "label": "Code",
           "url": "https://github.com/knbarka-beep/invoice-extraction"
         }
-      ]
+      ],
+      "checked": "evaluate.py scores every method field by field against ground truth on 700 cells. A unit test covers the hybrid's reconciliation check."
     },
     {
       "id": "ml-case",
@@ -219,9 +226,9 @@
       "title": "Machine learning case: sheep, shelves and overbooking",
       "status": "Done",
       "summary": "Three small tests: counting sheep as audit evidence, spotting empty supermarket shelves, and predicting hotel cancellations to decide on overbooking.",
-      "ai": "Sheep counts from ChatGPT, a Claude-written OpenCV script and CountThings were compared. Shelf gaps from Gemini and a specialised Roboflow model were matched box by box and checked by eye.",
+      "ai": "ChatGPT counted sheep, Claude wrote an OpenCV counting script, and Gemini and a Roboflow model marked empty shelf space.",
       "result": "ChatGPT searched the web and found the client's own claim of about 3.000 sheep before answering, so I did not use its number as evidence and reported 2.985 from a count I checked by eye.",
-      "cost": null,
+      "cost": "Free tiers (ChatGPT, Gemini, Roboflow) and a CountThings free trial for parts 1 and 2",
       "stack": [
         "Python",
         "OpenCV",
@@ -229,7 +236,8 @@
         "Roboflow",
         "Orange"
       ],
-      "links": []
+      "links": [],
+      "checked": "Sheep counts compared across four methods; the count I reported was checked by eye. Shelf boxes matched by overlap and checked visually. Models compared in 10-fold cross-validation."
     },
     {
       "id": "annual-report-fanciness",
@@ -238,7 +246,7 @@
       "title": "Annual report fanciness and profit",
       "status": "Done",
       "summary": "A vision model scored how designed the annual reports of Copenhagen-listed companies look, and the score was regressed on net income.",
-      "ai": "Gemini scored seven page images per report against a fixed five-level rubric. I rescored the first ten reports and dropped the largest company to test the result.",
+      "ai": "Gemini scored seven page images per report against a fixed five-level rubric.",
       "result": "3.336 mio. DKK more net income per fanciness point (p = 0,064, n = 82). Without Novo Nordisk it falls to 896 mio. DKK (p = 0,109), so the effect rests on one company.",
       "cost": null,
       "stack": [
@@ -246,7 +254,8 @@
         "Gemini",
         "Regression"
       ],
-      "links": []
+      "links": [],
+      "checked": "I rescored the first ten reports with the same model (9 of 10 identical), re-ran the regression without the largest company, and a script checked each PDF was the right year's annual report."
     },
     {
       "id": "examstudio",
@@ -255,7 +264,7 @@
       "title": "ExamStudio",
       "status": "Live",
       "summary": "A practice site for Data Analytics in Accounting with timed Excel and SQL exams, a question bank and an exam mode that asks follow-up questions.",
-      "ai": "Built in Claude Code runs. Every answer is recomputed from the data: SQL is run, Excel answers are recomputed in pandas and regressions are refitted.",
+      "ai": "Built in Claude Code runs from the course cases.",
       "result": "224 of 228 questions validated against the data. 39 computed trap answers each trigger a question aimed at that mistake.",
       "cost": "Claude Pro subscription only, no API cost",
       "stack": [
@@ -274,7 +283,8 @@
           "label": "Code",
           "url": "https://github.com/knbarka-beep/examstudio"
         }
-      ]
+      ],
+      "checked": "Validation scripts recompute every answer from the data: SQL is run, Excel answers are recomputed in pandas and regressions are refitted (224 of 228 validated)."
     },
     {
       "id": "cx-report",
@@ -283,7 +293,7 @@
       "title": "Monthly customer experience report",
       "status": "Done",
       "summary": "A repeatable monthly analysis of product reviews, run by a coding agent from saved instructions and two skills.",
-      "ai": "Claude Code classifies reviews only against themes I approve. A validation script and spot-checks run each month, and I checked a sample myself.",
+      "ai": "Claude Code classifies reviews only against themes I approve, following saved instructions and two skills.",
       "result": "338 reviews classified in August, spot-check 12 of 12. A September file covering only nine days was flagged as a partial month.",
       "cost": null,
       "stack": [
@@ -291,7 +301,8 @@
         "Agent skills",
         "Python"
       ],
-      "links": []
+      "links": [],
+      "checked": "A validation script runs each month, plus a 12-review spot-check. I checked a sample myself: 6 of 6 agreed in September."
     },
     {
       "id": "build-a-case",
@@ -300,9 +311,9 @@
       "title": "Build-A-Case: sanctions screening",
       "status": "Done",
       "summary": "A teaching case on screening customers against the public EU sanctions list with fuzzy matching. All customers are synthetic.",
-      "ai": "An LLM is tested as a second reviewer with and without a written policy, against an answer key, next to a professional open-source engine run locally in Docker.",
+      "ai": "An LLM is tested as a second reviewer with and without a written policy, next to a professional open-source engine run locally in Docker.",
       "result": "My first follow-up design leaked the answer (AUC 0,813). I rebuilt it (AUC 0,461) and kept the weaker result, because the better one came from the leak.",
-      "cost": null,
+      "cost": "USD 0 (Gemini free tier); USD 0,07 at list price for all 294 calls",
       "stack": [
         "Python",
         "RapidFuzz",
@@ -310,7 +321,8 @@
         "yente",
         "Cloudflare Workers"
       ],
-      "links": []
+      "links": [],
+      "checked": "Scripts score the matcher and the LLM against an answer key; the LLM ran three times per prompt to test consistency. A leak check on the follow-up design and a robustness test on new name variants."
     },
     {
       "id": "teach-the-assistant",
@@ -319,7 +331,7 @@
       "title": "Teach the Assistant",
       "status": "Done",
       "summary": "A help desk where Claude Code answers beginner questions about UFC rules from a knowledge base, and a human approves every answer and every change.",
-      "ai": "Sending is gated by a permission prompt, so approval is enforced by the tool, not only by the instructions. After a correction the assistant proposes a knowledge-base change that I accept or edit.",
+      "ai": "Claude Code drafts answers from the knowledge base only and proposes a knowledge-base change after each correction, which I accept or edit.",
       "result": "4 of 10 answers corrected. The assistant's own notes flagged 4 of 5 planted errors. A retest on five new questions was 5 of 5 correct.",
       "cost": null,
       "stack": [
@@ -327,7 +339,8 @@
         "AGENTS.md",
         "Python"
       ],
-      "links": []
+      "links": [],
+      "checked": "I approved or corrected every answer before it was sent, enforced by a permission prompt. Retest on five new questions."
     },
     {
       "id": "build-a-llm",
@@ -336,7 +349,7 @@
       "title": "Build-A-LLM",
       "status": "Done",
       "summary": "Seven steps from raw web text to an assistant on my own laptop, including training a tiny transformer from random weights.",
-      "ai": "All numbers come from my own runs, written up step by step.",
+      "ai": "No AI service: a tiny transformer trained from random weights on my laptop, then a local model.",
       "result": "A 637.184-parameter model trained for 60 seconds copied its training text word for word. It memorised instead of learning English.",
       "cost": null,
       "stack": [
@@ -348,7 +361,8 @@
           "label": "Code",
           "url": "https://github.com/knbarka-beep/build-a-llm"
         }
-      ]
+      ],
+      "checked": "Generated text compared word for word with the training text. Starting loss checked against pure guessing (ln 1.814 = 7,50)."
     },
     {
       "id": "sycophancy",
@@ -364,7 +378,8 @@
         "Python",
         "Claude API"
       ],
-      "links": []
+      "links": [],
+      "checked": "So far: a blind hand check of a random sample of the AI judge's ratings in subcase 1, with a second rater."
     },
     {
       "id": "trendslop",
@@ -380,7 +395,8 @@
         "Python",
         "Claude API"
       ],
-      "links": []
+      "links": [],
+      "checked": "check_scenarios.py checks every scenario's structure and length. A blind human check of the scenarios comes before the main parts run."
     },
     {
       "id": "build-a-replication",
@@ -389,7 +405,7 @@
       "title": "Build-A-Replication: the memorisation problem",
       "status": "Done",
       "summary": "Can we trust an AI back-test? A replication of Lopez-Lira, Tang and Zhu (2025) on Claude, plus a test of whether a model can name the firm behind anonymised financial statements.",
-      "ai": "Design written down before any run, every response cached, bootstrap confidence intervals, and fuzzy firm matches checked by hand.",
+      "ai": "Claude Haiku and Sonnet forecast macro data and try to name firms from anonymised statements.",
       "result": "Telling the model to pretend it is 2010 did not lower its accuracy after 2010 (91,5 % before, 95,4 % after). Scaling the statements cut Sonnet's firm identification from 70 % to 10 %.",
       "cost": "USD 0,80",
       "stack": [
@@ -398,7 +414,8 @@
         "SEC XBRL",
         "Claude API"
       ],
-      "links": []
+      "links": [],
+      "checked": "Design written down before any run, every response cached, bootstrap confidence intervals, and fuzzy firm matches checked by hand."
     },
     {
       "id": "interview-simulator",
@@ -407,7 +424,7 @@
       "title": "AI job interview simulator",
       "status": "Live",
       "summary": "A mock interview about AI in two versions: a website that asks two questions and gives feedback, and a project run in Claude Code with a skill.",
-      "ai": "Tested with scripted answers that included a deliberate mistake. The server allows three model calls per interview and keeps the key off the browser.",
+      "ai": "Claude Haiku asks two questions and gives feedback. The server allows three model calls per interview and keeps the key off the browser.",
       "result": "Both versions caught the deliberately wrong answer in testing.",
       "cost": "USD 0,0137 for all testing",
       "stack": [
@@ -429,7 +446,8 @@
           "label": "Project code",
           "url": "https://github.com/knbarka-beep/ai-interview-project"
         }
-      ]
+      ],
+      "checked": "Scripted test runs with a deliberately wrong answer; both versions caught it."
     },
     {
       "id": "bajerbanken",
@@ -446,7 +464,7 @@
       ],
       "links": [],
       "case": {
-        "problem": "A group of friends is racing to 10.000 beers together and wanted one place to log them, with a photo for each one.",
+        "problem": "My friends and I have a challenge to drink 10.000 beers together and see who drinks what. At first we posted everything in a Messenger group, a photo of each beer with its number, and it quickly got messy. So I built an app that keeps the count, the overviews and the leaderboard in one place. It was mostly about taking something chaotic and making it tidy and visual: you can take a dual photo with the front and back camera at once, and we can see how many of each beer we have drunk.",
         "does": [
           "One photo per post, with how many beers and who drank them.",
           "A shared feed, leaderboards, streaks and milestones.",
@@ -487,7 +505,8 @@
           "src": "img/bajerbanken/demo.gif",
           "alt": "A short walk through the feed, leaderboard, chat and profile"
         }
-      }
+      },
+      "checked": "Unit tests and database tests that run the real migrations on a local Postgres against hand-worked answers. I test every slice by hand before it ships."
     },
     {
       "id": "gnier",
@@ -546,7 +565,8 @@
           "src": "img/gnier/demo.gif",
           "alt": "A tour of the five main screens, one after another"
         }
-      }
+      },
+      "checked": "Vitest tests with the AI mocked. Every model answer is validated against a schema and its ingredients re-checked in SQL; prices are never taken from the model."
     }
   ]
 }
