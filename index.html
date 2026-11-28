@@ -59,7 +59,7 @@
     <span class="status live">Live</span>
     <h4>Pokémon evolve</h4>
     <p class="summary">A small web app that reads a CSV of 811 Pokémon and recommends whether an evolution is worth it.</p>
-    <dl><div><dt>How AI was used</dt><dd>I wrote the requirements first, then built the app in steps with Claude Code.</dd></div><div><dt>How it was checked</dt><dd>Not documented.</dd></div><div><dt>Result</dt><dd>Runs as a static page with no API calls and no key.</dd></div><div><dt>Cost</dt><dd>No direct cost (existing Claude Pro subscription)</dd></div></dl>
+    <dl><div><dt>How AI was used</dt><dd>I wrote the requirements first, then built the app in steps with Claude Code.</dd></div><div><dt>How it was checked</dt><dd>Tested by hand on the live site several times, including the evolution chains and images. No automated tests.</dd></div><div><dt>Result</dt><dd>Runs as a static page with no API calls and no key.</dd></div><div><dt>Cost</dt><dd>No API cost (built with Claude Code on a Claude Pro subscription)</dd></div></dl>
     <ul class="chips" aria-label="Tools"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Claude Code</li></ul>
     <div class="links"><a href="https://knbarka-beep.github.io/pokemon-evolve/" rel="noopener">Open the app<span aria-hidden="true">&nbsp;›</span></a><a href="https://github.com/knbarka-beep/pokemon-evolve" rel="noopener">Code<span aria-hidden="true">&nbsp;›</span></a></div>
   </article><article class="card">
@@ -89,14 +89,14 @@
     <span class="status done">Done</span>
     <h4>Machine learning case: sheep, shelves and overbooking</h4>
     <p class="summary">Three small tests: counting sheep as audit evidence, spotting empty supermarket shelves, and predicting hotel cancellations to decide on overbooking.</p>
-    <dl><div><dt>How AI was used</dt><dd>ChatGPT counted sheep, Claude wrote an OpenCV counting script, and Gemini and a Roboflow model marked empty shelf space.</dd></div><div><dt>How it was checked</dt><dd>Sheep counts compared across four methods; the count I reported was checked by eye. Shelf boxes matched by overlap and checked visually. Models compared in 10-fold cross-validation.</dd></div><div><dt>Result</dt><dd>ChatGPT searched the web and found the client&#x27;s own claim of about 3.000 sheep before answering, so I did not use its number as evidence and reported 2.985 from a count I checked by eye.</dd></div><div><dt>Cost</dt><dd>Free tiers (ChatGPT, Gemini, Roboflow) and a CountThings free trial for parts 1 and 2</dd></div></dl>
+    <dl><div><dt>How AI was used</dt><dd>ChatGPT counted sheep, Claude wrote an OpenCV counting script, and Gemini and a Roboflow model marked empty shelf space.</dd></div><div><dt>How it was checked</dt><dd>Sheep counts compared across four methods; the count I reported was checked by eye. Shelf boxes matched by overlap and checked visually. Models compared in 10-fold cross-validation.</dd></div><div><dt>Result</dt><dd>ChatGPT searched the web and found the client&#x27;s own claim of about 3.000 sheep before answering, so I did not use its number as evidence and reported 2.985 from a count I checked by eye.</dd></div><div><dt>Cost</dt><dd>USD 0 (Gemini, Roboflow and ChatGPT free tiers, CountThings free trial)</dd></div></dl>
     <ul class="chips" aria-label="Tools"><li>Python</li><li>OpenCV</li><li>Gemini</li><li>Roboflow</li><li>Orange</li></ul>
     
   </article><article class="card">
     <span class="status done">Done</span>
     <h4>Annual report fanciness and profit</h4>
     <p class="summary">A vision model scored how designed the annual reports of Copenhagen-listed companies look, and the score was regressed on net income.</p>
-    <dl><div><dt>How AI was used</dt><dd>Gemini scored seven page images per report against a fixed five-level rubric.</dd></div><div><dt>How it was checked</dt><dd>I rescored the first ten reports with the same model (9 of 10 identical), re-ran the regression without the largest company, and a script checked each PDF was the right year&#x27;s annual report.</dd></div><div><dt>Result</dt><dd>3.336 mio. DKK more net income per fanciness point (p = 0,064, n = 82). Without Novo Nordisk it falls to 896 mio. DKK (p = 0,109), so the effect rests on one company.</dd></div></dl>
+    <dl><div><dt>How AI was used</dt><dd>Gemini scored seven page images per report against a fixed five-level rubric.</dd></div><div><dt>How it was checked</dt><dd>I rescored the first ten reports with the same model (9 of 10 identical), re-ran the regression without the largest company, and a script checked each PDF was the right year&#x27;s annual report.</dd></div><div><dt>Result</dt><dd>3.336 mio. DKK more net income per fanciness point (p = 0,064, n = 82). Without Novo Nordisk it falls to 896 mio. DKK (p = 0,109), so the effect rests on one company.</dd></div><div><dt>Cost</dt><dd>USD 0 (Gemini free tier)</dd></div></dl>
     <ul class="chips" aria-label="Tools"><li>Python</li><li>Gemini</li><li>Regression</li></ul>
     
   </article></div><h3 class="group">Assignment 2</h3><div class="grid"><article class="card">
@@ -110,7 +110,7 @@
     <span class="status done">Done</span>
     <h4>Monthly customer experience report</h4>
     <p class="summary">A repeatable monthly analysis of product reviews, run by a coding agent from saved instructions and two skills.</p>
-    <dl><div><dt>How AI was used</dt><dd>Claude Code classifies reviews only against themes I approve, following saved instructions and two skills.</dd></div><div><dt>How it was checked</dt><dd>A validation script runs each month, plus a 12-review spot-check. I checked a sample myself: 6 of 6 agreed in September.</dd></div><div><dt>Result</dt><dd>338 reviews classified in August, spot-check 12 of 12. A September file covering only nine days was flagged as a partial month.</dd></div></dl>
+    <dl><div><dt>How AI was used</dt><dd>Claude Code classifies reviews only against themes I approve, following saved instructions and two skills.</dd></div><div><dt>How it was checked</dt><dd>A validation script runs each month, plus a 12-review spot-check. I checked a sample myself: 6 of 6 agreed in September.</dd></div><div><dt>Result</dt><dd>338 reviews classified in August, spot-check 12 of 12. A September file covering only nine days was flagged as a partial month.</dd></div><div><dt>Cost</dt><dd>No API cost (built with Claude Code on a Claude Pro subscription)</dd></div></dl>
     <ul class="chips" aria-label="Tools"><li>Claude Code</li><li>Agent skills</li><li>Python</li></ul>
     
   </article><article class="card">
@@ -124,28 +124,28 @@
     <span class="status done">Done</span>
     <h4>Teach the Assistant</h4>
     <p class="summary">A help desk where Claude Code answers beginner questions about UFC rules from a knowledge base, and a human approves every answer and every change.</p>
-    <dl><div><dt>How AI was used</dt><dd>Claude Code drafts answers from the knowledge base only and proposes a knowledge-base change after each correction, which I accept or edit.</dd></div><div><dt>How it was checked</dt><dd>I approved or corrected every answer before it was sent, enforced by a permission prompt. Retest on five new questions.</dd></div><div><dt>Result</dt><dd>4 of 10 answers corrected. The assistant&#x27;s own notes flagged 4 of 5 planted errors. A retest on five new questions was 5 of 5 correct.</dd></div></dl>
+    <dl><div><dt>How AI was used</dt><dd>Claude Code drafts answers from the knowledge base only and proposes a knowledge-base change after each correction, which I accept or edit.</dd></div><div><dt>How it was checked</dt><dd>I approved or corrected every answer before it was sent, enforced by a permission prompt. Retest on five new questions.</dd></div><div><dt>Result</dt><dd>4 of 10 answers corrected. The assistant&#x27;s own notes flagged 4 of 5 planted errors. A retest on five new questions was 5 of 5 correct.</dd></div><div><dt>Cost</dt><dd>No API cost (built with Claude Code on a Claude Pro subscription)</dd></div></dl>
     <ul class="chips" aria-label="Tools"><li>Claude Code</li><li>AGENTS.md</li><li>Python</li></ul>
     
   </article><article class="card">
     <span class="status done">Done</span>
     <h4>Build-A-LLM</h4>
     <p class="summary">Seven steps from raw web text to an assistant on my own laptop, including training a tiny transformer from random weights.</p>
-    <dl><div><dt>How AI was used</dt><dd>No AI service: a tiny transformer trained from random weights on my laptop, then a local model.</dd></div><div><dt>How it was checked</dt><dd>Generated text compared word for word with the training text. Starting loss checked against pure guessing (ln 1.814 = 7,50).</dd></div><div><dt>Result</dt><dd>A 637.184-parameter model trained for 60 seconds copied its training text word for word. It memorised instead of learning English.</dd></div></dl>
+    <dl><div><dt>How AI was used</dt><dd>No AI service: a tiny transformer trained from random weights on my laptop, then a local model.</dd></div><div><dt>How it was checked</dt><dd>Generated text compared word for word with the training text. Starting loss checked against pure guessing (ln 1.814 = 7,50).</dd></div><div><dt>Result</dt><dd>A 637.184-parameter model trained for 60 seconds copied its training text word for word. It memorised instead of learning English.</dd></div><div><dt>Cost</dt><dd>No API cost (built with Claude Code on a Claude Pro subscription)</dd></div></dl>
     <ul class="chips" aria-label="Tools"><li>Python</li><li>PyTorch</li></ul>
     <div class="links"><a href="https://github.com/knbarka-beep/build-a-llm" rel="noopener">Code<span aria-hidden="true">&nbsp;›</span></a></div>
   </article></div><h3 class="group">Assignment 3</h3><div class="grid"><article class="card">
     <span class="status in-progress">In progress</span>
     <h4>Sycophancy</h4>
     <p class="summary">Three replications of sycophancy studies on Claude Haiku: Sharma et al. (2024), Cheng et al. (2026) and Huang et al. (2026).</p>
-    <dl><div><dt>How it was checked</dt><dd>So far: a blind hand check of a random sample of the AI judge&#x27;s ratings in subcase 1, with a second rater.</dd></div></dl>
+    <dl><div><dt>How it was checked</dt><dd>So far: a blind hand check of a random sample of the AI judge&#x27;s ratings in subcase 1, with a second rater.</dd></div><div><dt>Cost</dt><dd>About USD 9,23: subcase 3 USD 8,26; subcases 1 and 2 USD 0,97, computed from logged tokens at list price</dd></div></dl>
     <ul class="chips" aria-label="Tools"><li>Python</li><li>Claude API</li></ul>
     
   </article><article class="card">
     <span class="status in-progress">In progress</span>
     <h4>Trendslop</h4>
     <p class="summary">Does an LLM give strategic advice that fits the context, or the fashionable answer? A replication of Romasanta, Thomas and Levina (2026) with an audit test.</p>
-    <dl><div><dt>How it was checked</dt><dd>check_scenarios.py checks every scenario&#x27;s structure and length. A blind human check of the scenarios comes before the main parts run.</dd></div></dl>
+    <dl><div><dt>How it was checked</dt><dd>check_scenarios.py checks every scenario&#x27;s structure and length. A blind human check of the scenarios comes before the main parts run.</dd></div><div><dt>Cost</dt><dd>About USD 0,56 so far</dd></div></dl>
     <ul class="chips" aria-label="Tools"><li>Python</li><li>Claude API</li></ul>
     
   </article><article class="card">
@@ -179,7 +179,7 @@
       <span class="status in-use">In use</span>
       <h4 style="margin-top:14px">Gnier</h4>
       <p class="summary" style="margin:10px 0 14px">My own shopping app: daily prices from two Danish supermarket chains, real offers flagged, dinners priced and one shopping list.</p>
-      <dl style="margin-bottom:14px"><div><dt>How it was checked</dt><dd>Vitest tests with the AI mocked. Every model answer is validated against a schema and its ingredients re-checked in SQL; prices are never taken from the model.</dd></div></dl>
+      <dl style="margin-bottom:14px"><div><dt>How it was checked</dt><dd>Vitest tests with the AI mocked. Every model answer is validated against a schema and its ingredients re-checked in SQL; prices are never taken from the model.</dd></div><div><dt>Cost</dt><dd>About USD 0,80 in AI API calls (my estimate)</dd></div></dl>
       <ul class="chips" aria-label="Tools"><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>Supabase</li><li>Vercel Cron</li><li>Claude Haiku</li></ul>
       <div class="links"><a href="case.html#gnier">Read the case and see the demo<span aria-hidden="true">&nbsp;›</span></a></div>
     </div>

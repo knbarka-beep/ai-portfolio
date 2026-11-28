@@ -54,7 +54,7 @@ def private_card(p):
       {status(p)}
       <h4 style="margin-top:14px">{e(p["title"])}</h4>
       <p class="summary" style="margin:10px 0 14px">{e(p["summary"])}</p>
-      <dl style="margin-bottom:14px">{field("How it was checked", p.get("checked"))}</dl>
+      <dl style="margin-bottom:14px">{field("How it was checked", p.get("checked"))}{field("Cost", p.get("cost"))}</dl>
       {chips(p["stack"])}
       <div class="links"><a href="case.html#{e(p["id"])}">Read the case and see the demo<span aria-hidden="true">&nbsp;›</span></a></div>
     </div>
@@ -103,6 +103,7 @@ def case(p):
     <h3>What it does</h3>{ul(c["does"])}
     <h3>How I used AI</h3><p>{e(c["ai"])}</p>
     <h3>How it was checked</h3><p>{e(p["checked"])}</p>
+    {f'<h3>Cost</h3><p>{e(p["cost"])}</p>' if p.get("cost") else ""}
     <h3>Security and privacy</h3>{ul(c["privacy"])}
     <p>There is no public link and no sign-up: the app holds real people's data, so this page shows a demo instead.</p>
     <h3>Demo</h3><p class="note">{e(c["demoNote"])}</p>

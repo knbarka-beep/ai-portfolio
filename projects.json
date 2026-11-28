@@ -118,7 +118,7 @@
       "summary": "A small web app that reads a CSV of 811 Pokémon and recommends whether an evolution is worth it.",
       "ai": "I wrote the requirements first, then built the app in steps with Claude Code.",
       "result": "Runs as a static page with no API calls and no key.",
-      "cost": "No direct cost (existing Claude Pro subscription)",
+      "cost": "No API cost (built with Claude Code on a Claude Pro subscription)",
       "stack": [
         "HTML",
         "CSS",
@@ -135,7 +135,7 @@
           "url": "https://github.com/knbarka-beep/pokemon-evolve"
         }
       ],
-      "checked": "Not documented."
+      "checked": "Tested by hand on the live site several times, including the evolution chains and images. No automated tests."
     },
     {
       "id": "policy-assistant",
@@ -228,7 +228,7 @@
       "summary": "Three small tests: counting sheep as audit evidence, spotting empty supermarket shelves, and predicting hotel cancellations to decide on overbooking.",
       "ai": "ChatGPT counted sheep, Claude wrote an OpenCV counting script, and Gemini and a Roboflow model marked empty shelf space.",
       "result": "ChatGPT searched the web and found the client's own claim of about 3.000 sheep before answering, so I did not use its number as evidence and reported 2.985 from a count I checked by eye.",
-      "cost": "Free tiers (ChatGPT, Gemini, Roboflow) and a CountThings free trial for parts 1 and 2",
+      "cost": "USD 0 (Gemini, Roboflow and ChatGPT free tiers, CountThings free trial)",
       "stack": [
         "Python",
         "OpenCV",
@@ -248,7 +248,7 @@
       "summary": "A vision model scored how designed the annual reports of Copenhagen-listed companies look, and the score was regressed on net income.",
       "ai": "Gemini scored seven page images per report against a fixed five-level rubric.",
       "result": "3.336 mio. DKK more net income per fanciness point (p = 0,064, n = 82). Without Novo Nordisk it falls to 896 mio. DKK (p = 0,109), so the effect rests on one company.",
-      "cost": null,
+      "cost": "USD 0 (Gemini free tier)",
       "stack": [
         "Python",
         "Gemini",
@@ -295,7 +295,7 @@
       "summary": "A repeatable monthly analysis of product reviews, run by a coding agent from saved instructions and two skills.",
       "ai": "Claude Code classifies reviews only against themes I approve, following saved instructions and two skills.",
       "result": "338 reviews classified in August, spot-check 12 of 12. A September file covering only nine days was flagged as a partial month.",
-      "cost": null,
+      "cost": "No API cost (built with Claude Code on a Claude Pro subscription)",
       "stack": [
         "Claude Code",
         "Agent skills",
@@ -333,7 +333,7 @@
       "summary": "A help desk where Claude Code answers beginner questions about UFC rules from a knowledge base, and a human approves every answer and every change.",
       "ai": "Claude Code drafts answers from the knowledge base only and proposes a knowledge-base change after each correction, which I accept or edit.",
       "result": "4 of 10 answers corrected. The assistant's own notes flagged 4 of 5 planted errors. A retest on five new questions was 5 of 5 correct.",
-      "cost": null,
+      "cost": "No API cost (built with Claude Code on a Claude Pro subscription)",
       "stack": [
         "Claude Code",
         "AGENTS.md",
@@ -351,7 +351,7 @@
       "summary": "Seven steps from raw web text to an assistant on my own laptop, including training a tiny transformer from random weights.",
       "ai": "No AI service: a tiny transformer trained from random weights on my laptop, then a local model.",
       "result": "A 637.184-parameter model trained for 60 seconds copied its training text word for word. It memorised instead of learning English.",
-      "cost": null,
+      "cost": "No API cost (built with Claude Code on a Claude Pro subscription)",
       "stack": [
         "Python",
         "PyTorch"
@@ -373,7 +373,7 @@
       "summary": "Three replications of sycophancy studies on Claude Haiku: Sharma et al. (2024), Cheng et al. (2026) and Huang et al. (2026).",
       "ai": null,
       "result": null,
-      "cost": null,
+      "cost": "About USD 9,23: subcase 3 USD 8,26; subcases 1 and 2 USD 0,97, computed from logged tokens at list price",
       "stack": [
         "Python",
         "Claude API"
@@ -390,7 +390,7 @@
       "summary": "Does an LLM give strategic advice that fits the context, or the fashionable answer? A replication of Romasanta, Thomas and Levina (2026) with an audit test.",
       "ai": null,
       "result": null,
-      "cost": null,
+      "cost": "About USD 0,56 so far",
       "stack": [
         "Python",
         "Claude API"
@@ -567,7 +567,8 @@
           "alt": "A tour of the five main screens, one after another"
         }
       },
-      "checked": "Vitest tests with the AI mocked. Every model answer is validated against a schema and its ingredients re-checked in SQL; prices are never taken from the model."
+      "checked": "Vitest tests with the AI mocked. Every model answer is validated against a schema and its ingredients re-checked in SQL; prices are never taken from the model.",
+      "cost": "About USD 0,80 in AI API calls (my estimate)"
     }
   ]
 }
