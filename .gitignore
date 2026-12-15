@@ -1,3 +1,4 @@
 .vercel
 .env*
 *.tgz
+__pycache__/
