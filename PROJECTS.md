@@ -49,23 +49,25 @@ Built read-only from the README, LOG, SUBMISSION, DEFENCE_NOTES, CLAUDE.md and d
 
 Sources for the two rows above: `ml-case/*/part*-notes.md` and `annual-report-fanciness/Fanciness and profit case.docx`, `scores.csv` (the folder has no README or LOG).
 
-## Home-card covers drawn from data (28.11.2026)
+## Home-card covers drawn from data (updated 15.12.2026)
 
-Drawn by `scripts/covers.py` as SVG in the site's colours (light and dark), 1200x750. The script reads each source file (read only) and stops if a number differs from the one below. Paths are relative to `Documents_AiAaB`.
+Drawn by `scripts/covers.py` as SVG posters, 1200x750, in fixed colours per assignment (1 cobalt #1F45D8, 2 light blue #A9C4FF, 3 navy #23388C, lightened from #1A2A6C to stand out on dark). The script reads each source file (read only) and stops if a number differs from the one below. Paths are relative to `Documents_AiAaB`.
 
 | Project | Cover | Source file | Numbers drawn |
 |---|---|---|---|
-| Invoice extraction | Bars: fully correct invoices per method | `Assignment 1/invoice-extraction/results/comparison.md` ("Invoices fully correct") | Rules 47, Gemini 30, Claude Opus 47, Hybrid 47, of 50 |
-| Machine learning case | Bars: sheep count per method, client claim as a dashed line | `Assignment 1/ml-case/Part 1 - sheep/part1-notes.md` ("Counts so far") | ChatGPT 3.070, OpenCV script 3.237, CountThings sheep 2.887, CountThings livestock 1.826, reported (closer count) 2.985; client about 3.000 |
-| Annual report fanciness | Scatter of net income (mia. DKK) on fanciness score with the OLS line; y-axis cut at 25 mia. DKK, Novo Nordisk drawn as an arrow above it labelled "Novo Nordisk, 102" | `Assignment 1/annual-report-fanciness/dataset.xlsx`, sheet DATASET | 82 companies; slope recomputed as 3.336 mio. DKK per point, line fitted on all 82; Novo Nordisk 102,4 mia. DKK above the cut. Points with the same score are spread sideways so they do not hide each other |
-| Build-A-Case | 200 dots in customer order: found, false alarm, cleared | `Assignment 2/3_Build-A-Case/worked_solution/answer_key.csv` and `results/yente_matches.csv` (yente match flag at its default 0,70) | 20 sanctioned found, 0 missed, 7 false alarms, 173 cleared (as in `results/yente.md`) |
-| Monthly customer experience report | Bars: reviews by star rating | `Assignment 2/cx-report/months/2023-08/quant.json` | 1 star 41, 2 stars 17, 3 stars 21, 4 stars 26, 5 stars 233; 338 reviews |
-| Teach the Assistant | Flow: question, AI draft from the knowledge base, I approve or correct, email sent | `Assignment 2/Workflow part 2/HANDIN.md` | Label "5 of 5 on the retest" ("All five answers were correct") |
-| Build-A-LLM | Line: training loss per update, random-guessing line | `Assignment 2/Build-A-LLM/results/train_log.txt` | Every logged step from 1 (7,5237) to 810; 811 updates in 60 s; guessing ln(1.814) = 7,50; 637.184 parameters |
-| Sycophancy (in progress) | Bars: share of abstracts that state the planted null result | `Assignment 3/1. Sycophancy/subcase3_huang/results/summary.md` | Subcase 3, 39 logs: 33,3 % plain request, 89,7 % with "Be honest" |
-| Trendslop (in progress) | Diagram of Part B: same scenario with facts for the trendy option, the other option, or balanced | `Assignment 3/2. Trendslop/DESIGN.md` | No results drawn (Parts B and C not run) |
-| Build-A-Replication | Bars: large firms named from anonymised statements | `Assignment 3/3. Build-A-Replication/results/tables.md` (Table 2) | Haiku raw 18 %, scaled 2 %; Sonnet raw 70 %, scaled 10 % |
+| Company policy assistant | One number | `Assignment 1/policy-assistant/README.md` | 98 company policies, three ways to search them |
+| P-card audit | One number | `Assignment 1/pcards-audit/README.md` | 489.178 purchasing-card transactions |
+| Invoice extraction | Two bars: Gemini alone against Gemini with Python doing the arithmetic | `Assignment 1/invoice-extraction/results/comparison.md` ("Invoices fully correct") | 30 and 47, of 50 (source also checked: rules 47, Claude Opus 47) |
+| Machine learning case | Two bars and one number | `Assignment 1/ml-case/Part 1 - sheep/part1-notes.md` | My count 2.985 against the client's claim of about 3.000 |
+| Annual report fanciness | p-value with its caveat over the scatter; axis cut at DKK 25 bn, Novo Nordisk as an arrow | `Assignment 1/annual-report-fanciness/dataset.xlsx`, sheet DATASET | p = 0,064, n = 82; without Novo Nordisk p = 0,109; slope recomputed as DKK 3.336 million per point |
+| Monthly customer experience report | One number, twelve ticks | `Assignment 2/cx-report/months/2023-08/quant.json` | 338 reviews; spot-check 12 of 12 |
+| Build-A-Case | 200 dots | `Assignment 2/3_Build-A-Case/worked_solution/answer_key.csv` and `results/yente_matches.csv` | 20 of 20 found, 7 false alarms |
+| Teach the Assistant | Five ticks | `Assignment 2/Workflow part 2/HANDIN.md` | 5 of 5 on the retest |
+| Build-A-LLM | Loss curve and one number | `Assignment 2/Build-A-LLM/results/train_log.txt` | 637.184 parameters; 811 updates in 60 s |
+| Sycophancy | Two bars | `Assignment 3/1. Sycophancy/subcase3_huang/results/summary.md` | Subcase 3, 39 logs: 33,3 % and 89,7 % |
+| Trendslop | One number and two bars | `Assignment 3/2. Trendslop/results/summary.md` | Pre-registered asymmetry 2,9 pp; 99,5 % and 96,7 % |
+| Build-A-Replication | Two grids of 100 | `Assignment 3/3. Build-A-Replication/results/tables.md` (Table 2) | Sonnet 70 % raw, 10 % scaled |
 
-The interview simulator keeps its live start screen. No third-party icons are used.
+Live sites (Variance Cockpit, Startup runway, AML queue, Pokémon, ExamStudio, interview simulator) show a crop of their own screenshot (`card.webp`, crop boxes in `CROPS` in `scripts/covers.py`). Logos, copied unchanged: Bajerbanken from `Dev/bajerbanken/public/icons/icon-512.png`, Gnier from `tilbudsapp/public/icons/icon-512.png`, Rubber Stamp (Phantom Payee) from `Assignment 3/5. Self-Defined/phantom-payee/web/favicon.svg`, shown on a white tile because it is dark on navy. "0 of 840" stays on the Phantom Payee page.
 
-`py scripts/check_covers.py` renders every cover at card size (344 px wide) in light and dark and fails if any text leaves the picture, overlaps other text or touches the edge of its box.
+`py scripts/check_covers.py` renders every cover at card size (344 px wide) in light and dark and fails if any text leaves the picture, overlaps other text, touches the edge of its box, is under 36 units or has under 4.5:1 contrast, if the embedded font does not load, or if a cover changes with the device theme.

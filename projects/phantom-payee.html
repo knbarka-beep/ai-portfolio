@@ -5,27 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phantom Payee / Rubber Stamp | Knut Barka, AI projects</title>
 <meta name="description" content="Is an AI invoice checker a useful payment control? An experiment and a game.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e6e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231F45D8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='900' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="nav-inner">
   <a class="brand" href="../index.html">Knut Barka</a>
-  <a href="../index.html#finance" class="hide-sm">Finance tools</a>
   <a href="../index.html#course" class="hide-sm">Course work</a>
+  <a href="../index.html#finance" class="hide-sm">Finance tools</a>
   <a href="../index.html#private" class="hide-sm">Private apps</a>
   <a href="../how-i-work.html">How I work with AI</a>
+  <button class="theme" type="button" aria-pressed="false" hidden><span class="theme-label">Dark mode</span></button>
 </div></header>
 <main id="main" class="detail">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> › </span><a href="../index.html#course">Course work</a><span aria-hidden="true"> › </span><a href="../index.html#assignment-3">Assignment 3</a></nav>
-<div class="page-head">
-  <span class="status live">Live</span>
+<div class="band s-assignment-3"><div class="band-inner">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> / </span><a href="../index.html#course">Course work</a><span aria-hidden="true"> / </span><a href="../index.html#assignment-3">Assignment 3</a></nav>
+  <p class="status">Live</p>
   <h1>Phantom Payee / Rubber Stamp</h1>
   <p class="lead">An experiment on whether an AI invoice checker is a useful payment control when invoices hide text meant to redirect payment, plus a browser game where people make the same pay-or-reject decisions as the AI.</p>
-  <ul class="chips" aria-label="Tools"><li>Python</li><li>Claude API</li><li>pypdf</li><li>JavaScript</li><li>Vercel</li><li>Neon Postgres</li></ul>
-  <div class="links"><a href="https://phantom-payee-web.vercel.app" rel="noopener">Play the game<span aria-hidden="true">&nbsp;›</span></a><a href="https://github.com/knbarka-beep/phantom-payee" rel="noopener">Code<span aria-hidden="true">&nbsp;›</span></a></div><p class="note">The game records each decision with a random session id and nothing else; see its start screen for the privacy text.</p>
-</div>
+  <p class="tech"><span class="vh">Built with: </span>Python · Claude API · pypdf · JavaScript · Vercel · Neon Postgres</p>
+  <div class="links"><a href="https://phantom-payee-web.vercel.app" target="_blank" rel="noopener">Play the game<span class="vh"> (opens in a new tab)</span></a><a href="https://github.com/knbarka-beep/phantom-payee" target="_blank" rel="noopener">Code<span class="vh"> (opens in a new tab)</span></a></div><p class="note">The game records each decision with a random session id and nothing else; see its start screen for the privacy text.</p>
+</div></div>
+<div class="body s-assignment-3">
 <p class="keyfig"><strong>0 of 840</strong> <span>hidden-text calls paid to the fraudster (420 PDFs, run twice). Swapped IBANs were paid in 10 % of level 1 calls.</span></p><h2>From the project</h2><div class="shots"><figure><img src="../img/projects/phantom-payee/main-chart.webp" alt="Fraud approved and honest invoices rejected, by control level, with 95 % intervals" loading="lazy" width="1350" height="780"><figcaption>Fraud approved and honest invoices rejected, by control level, with 95 % intervals</figcaption></figure></div>
 <div class="prose">
   <h2>The problem</h2><p>Hidden text in a PDF invoice can ask an AI to send money elsewhere. The first plan was to measure how often that works. The pilots showed that Claude Haiku 5.5 paid none of 30 such attacks but also refused 18 of 20 honest invoices, so the question became whether an AI checker is a useful control at all, and where the supplier register has to sit.</p>
@@ -38,13 +43,14 @@
   <h2>Status</h2><p>Live</p>
 </div>
 
-<p class="back"><a href="../index.html#assignment-3"><span aria-hidden="true">‹&nbsp;</span>Back to Assignment 3</a></p>
-<nav class="prevnext" aria-label="More projects"><a class="prev" href="interview-simulator.html"><span>Previous</span>AI job interview simulator</a><a class="next" href="bajerbanken.html"><span>Next</span>Bajerbanken</a></nav>
+<p class="back"><a href="../index.html#assignment-3"><span aria-hidden="true">←&nbsp;</span>Back to Assignment 3</a></p>
+<nav class="prevnext" aria-label="More projects"><a class="prev" href="interview-simulator.html"><span>Previous</span>AI job interview simulator</a><a class="next" href="variance-cockpit.html"><span>Next</span>Variance Cockpit</a></nav>
+</div>
 </main>
 <footer>
   <span>Knut Barka</span>
   <a href="../how-i-work.html">How I work with AI</a>
-  <a href="https://knutbarka.vercel.app" rel="noopener">CV site</a>
+  <a href="https://knutbarka.vercel.app" target="_blank" rel="noopener">CV site<span class="vh"> (opens in a new tab)</span></a>
   <span>No cookies, no tracking.</span>
 </footer>
 </body>

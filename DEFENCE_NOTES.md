@@ -4,12 +4,13 @@
 
 - Different readers. The CV site is for employers and is kept short. This site is for the course and shows everything, including small course cases and work in progress.
 - No risk to the CV site. It runs on its own framework and Vercel project; changing it for an exam could break it.
-- Static HTML and CSS, no JavaScript, no build step on the host and no dependencies to update, so it will still work in February 2027 without maintenance. No API calls, no cookies, no analytics.
+- Static HTML and CSS with one small script (theme button and filter; without it every project still shows), no build step on the host and no dependencies to update, so it will still work in February 2027 without maintenance. No API calls, no cookies, no analytics.
 
 ## Why demos instead of live links for the private apps
 
-- Bajerbanken holds real friends' photos, names and counts. Gnier is a one-user app with sign-up switched off, and its price source may only be used privately.
-- A sign-up link would invite strangers into a private database.
+- Each app has its own reason, shown on its page under "Why it is not public".
+- Bajerbanken holds real friends' photos, names and counts. A sign-up link would invite strangers into a private database.
+- Gnier has one user, me, behind a login with sign-ups switched off. I do not have a licence to republish the stores' price data, so the app stays private; a public version would need licensed data.
 - So each app has a case page: problem, what it does, how I used AI, security choices, and screenshots made with invented data. For Bajerbanken I ran a copy against a local database in Docker with an invented group; for Gnier I used the screenshots its own design preview makes with invented products.
 
 ## How to add a project
@@ -30,13 +31,15 @@ Add one entry to `projects.json` (id, section, group for course work, title, sta
 - The images are real: screenshots of the live sites taken with Playwright (`scripts/visuals.py`), the projects' own charts, and the approved demo screens of the private apps. Reports without a site get a plain typographic cover with one figure from their result. No AI-generated or stock images.
 - I left screens out where taking them would cost money or show personal data: the interview simulator's Start button calls the paid API, and a P-card search would show real cardholder names.
 
-## Why the report cards show charts, not a big number
+## Why the cards look like posters
 
-- A card should show what the project is about at a glance. Ten projects have no live site, so their covers are now small charts or diagrams drawn from their own result files: invoice methods, sheep counts, the fanciness scatter, the 200 screened customers, review ratings, the help-desk flow, the training loss, the sycophancy bars, the Trendslop test design and the firm-identification bars.
+- Easy to scan: each section has one colour (course work cobalt, finance yellow, private apps tomato), and inside course work each assignment has its own shade, so 16 course cards do not merge. A filter shows one assignment or section with its project count.
+- Each report cover is flat colour with one large number or one simple chart from the project's own result files. Two live sites whose screenshots were unreadable tables at card size (policy assistant, P-card audit) get a number instead; their screenshots stay on their pages. The other live sites show a cropped screenshot, centred on the colour. The private apps and Rubber Stamp show their own app icons, copied unchanged from their repos.
+- Covers load as images and cannot see the theme button, so their colours are fixed and work in light and dark.
 - `scripts/covers.py` reads the source files and stops if a number differs from what the site says, so a chart cannot drift from the data. PROJECTS.md lists every cover with its source file and numbers.
-- The fanciness scatter cuts its axis at 25 mia. DKK and shows Novo Nordisk (102) as an arrow above it; the regression line is still fitted on all 82 companies. That is the point of the case: the effect rests on one company.
-- Sycophancy and Trendslop say "in progress" on the cover. Trendslop shows only the test design, because it has no results yet.
-- `scripts/check_covers.py` renders each cover at card size in light and dark and fails on text that overflows, overlaps or touches its box. It caught three tight spots before the push.
+- The fanciness scatter cuts its axis at DKK 25 bn and shows Novo Nordisk as an arrow above it; the regression line is still fitted on all 82 companies. That is the point of the case: the effect rests on one company.
+- Trendslop leads with the pre-registered asymmetry, 2,9 pp; the exploratory one-sentence result stays on the page with its caveat.
+- `scripts/check_covers.py` renders each cover at card size and fails on text that overflows, overlaps or touches its box, text under 4.5:1 contrast or too small to read, a font that does not load, or a cover that changes with the device theme.
 
 ## How the numbers were checked (28.11.2026)
 

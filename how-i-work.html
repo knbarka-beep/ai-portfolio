@@ -5,24 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How I work with AI | Knut Barka</title>
 <meta name="description" content="The workflow behind every project: AI builds, scripts and answer keys check, a human decides.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e6e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231F45D8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='900' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="nav-inner">
   <a class="brand" href="index.html">Knut Barka</a>
-  <a href="index.html#finance" class="hide-sm">Projects</a>
+  <a href="index.html#course" class="hide-sm">Course work</a>
+  <a href="index.html#finance" class="hide-sm">Finance tools</a>
+  <a href="index.html#private" class="hide-sm">Private apps</a>
   <a href="how-i-work.html" aria-current="page">How I work with AI</a>
+  <button class="theme" type="button" aria-pressed="false" hidden><span class="theme-label">Dark mode</span></button>
 </div></header>
 
-<main id="main">
-  <div class="page-head">
-    <p class="eyebrow">Workflow</p>
+<main id="main" class="detail">
+  <div class="band"><div class="band-inner">
     <h1>How I work with AI</h1>
     <p class="lead">I am not a developer. AI writes the code, and I decide what it may do, check what comes out and answer for the result. These are the rules from the CLAUDE.md and LOG files behind the projects.</p>
-  </div>
+  </div></div>
 
+  <div class="body">
   <div class="prose">
     <ol class="steps">
       <li><strong>Rules before code.</strong> Each project starts with a CLAUDE.md that Claude Code reads every session. It holds the hard rules: synthetic data is labelled as fictional, nothing comes from an employer, and no claim goes in that the numbers do not support. If a task seems to need breaking a rule, it stops and asks.</li>
@@ -36,21 +42,22 @@
     </ol>
 
     <div class="panel">
-      <h2 style="margin-top:0">What this looks like in numbers</h2>
+      <h2>What this looks like in numbers</h2>
       <ul>
         <li>Variance Cockpit: 71 of 71 AI drafts pass the figure check, and I agreed with the model's review on 16 of 18 sampled drafts.</li>
         <li>Startup runway: all 94 numbers in the kept investor updates match the data. Two of six retries came from the checker flagging correct text, so the checker was fixed too.</li>
         <li>Invoice extraction: a cheap model alone invented a discount to make the sums work. Letting it only read the figures while Python did the arithmetic removed every invented figure.</li>
       </ul>
-      <p><a href="index.html#finance">See all projects ›</a></p>
+      <p><a href="index.html#course">See all projects <span aria-hidden="true">→</span></a></p>
     </div>
+  </div>
   </div>
 </main>
 
 <footer>
   <span>Knut Barka</span>
   <a href="index.html">All projects</a>
-  <a href="https://knutbarka.vercel.app" rel="noopener">CV site</a>
+  <a href="https://knutbarka.vercel.app" target="_blank" rel="noopener">CV site<span class="vh"> (opens in a new tab)</span></a>
 </footer>
 </body>
 </html>

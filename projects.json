@@ -1,11 +1,6 @@
 {
   "sections": [
     {
-      "id": "finance",
-      "title": "Finance tools",
-      "intro": "Three dashboards on synthetic data. In each one AI drafts text, a script without AI checks every number, and the result is measured against an answer key set before the run."
-    },
-    {
       "id": "course",
       "title": "Course work",
       "intro": "AI in Accounting and Business, SDU, autumn 2026.",
@@ -16,9 +11,14 @@
       ]
     },
     {
+      "id": "finance",
+      "title": "Finance tools",
+      "intro": "Three dashboards on synthetic data. In each one AI drafts text, a script without AI checks every number, and the result is measured against an answer key set before the run."
+    },
+    {
       "id": "private",
       "title": "Private apps",
-      "intro": "Two apps I use myself. They hold real people's data, so they are shown as case pages with demo images instead of live links."
+      "intro": "Two apps I use myself. They are not open to the public, so they are shown with demo images. Each page says why."
     }
   ],
   "projects": [
@@ -58,7 +58,8 @@
         }
       ],
       "checked": "A script without AI checks every figure in every draft against the input (71 of 71 pass). Drafts are scored against six planted events, and I checked a random sample of 18 of Claude's review statuses, fixed before I looked.",
-      "cover": "img/projects/variance-cockpit/cover.webp",
+      "cover": "img/projects/variance-cockpit/card.webp",
+      "screenshot": "img/projects/variance-cockpit/cover.webp",
       "gallery": [
         {
           "src": "img/projects/variance-cockpit/bridge.webp",
@@ -104,7 +105,8 @@
         }
       ],
       "checked": "check_updates.py checks numbers, causes, structure and length of every draft without AI (all 94 numbers match). A test checks the web scenario engine gives the same cash as a Python copy, within EUR 1.",
-      "cover": "img/projects/startup-runway/cover.webp",
+      "cover": "img/projects/startup-runway/card.webp",
+      "screenshot": "img/projects/startup-runway/cover.webp",
       "gallery": [
         {
           "src": "img/projects/startup-runway/downside.webp",
@@ -156,7 +158,8 @@
         }
       ],
       "checked": "check_summaries.py checks every number and date in each note. evaluate.py scores the suggestions against 30 planted suspicious customers. A test fails if any script but the two allowed ones reads the answer key.",
-      "cover": "img/projects/aml-queue/cover.webp",
+      "cover": "img/projects/aml-queue/card.webp",
+      "screenshot": "img/projects/aml-queue/cover.webp",
       "gallery": [
         {
           "src": "img/projects/aml-queue/case.webp",
@@ -206,7 +209,8 @@
         }
       ],
       "checked": "Tested by hand on the live site several times, including the evolution chains and images. No automated tests.",
-      "cover": "img/projects/pokemon-evolve/cover.webp",
+      "cover": "img/projects/pokemon-evolve/card.webp",
+      "screenshot": "img/projects/pokemon-evolve/cover.webp",
       "gallery": [
         {
           "src": "img/projects/pokemon-evolve/pokemon.webp",
@@ -258,7 +262,8 @@
       ],
       "note": "Streamlit may show a sleep screen first; it wakes in about a minute.",
       "checked": "evaluate.py scores each method on 26 test questions with the expected policy written down. An answer counts as unsupported if it cites no real policy or states a number that is not in it.",
-      "cover": "img/projects/policy-assistant/cover.webp",
+      "cover": "img/projects/policy-assistant/cover.svg",
+      "screenshot": "img/projects/policy-assistant/cover.webp",
       "gallery": [
         {
           "src": "img/projects/policy-assistant/comparison.webp",
@@ -304,7 +309,8 @@
       ],
       "note": "Streamlit may show a sleep screen first; it wakes in about a minute.",
       "checked": "By hand: I ran and reviewed every SQL query. The question-to-SQL tab can only read the data.",
-      "cover": "img/projects/pcards-audit/cover.webp",
+      "cover": "img/projects/pcards-audit/cover.svg",
+      "screenshot": "img/projects/pcards-audit/cover.webp",
       "gallery": [
         {
           "src": "img/projects/pcards-audit/ask.webp",
@@ -407,7 +413,7 @@
       "problem": "Is a more designed annual report linked to higher profit?",
       "built": "Gemini vision model scored reports of 82 Copenhagen-listed companies on a five-level rubric; net income regressed on the score.",
       "ai": "Gemini scored seven page images per report against a fixed five-level rubric.",
-      "result": "3.336 mio. DKK more net income per fanciness point (p = 0,064, n = 82). Without Novo Nordisk it falls to 896 mio. DKK (p = 0,109), so the effect rests on one company.",
+      "result": "DKK 3.336 million more net income per fanciness point (p = 0,064, n = 82). Without Novo Nordisk it falls to DKK 896 million (p = 0,109), so the effect rests on one company.",
       "cost": "USD 0 (Gemini free tier)",
       "stack": [
         "Python",
@@ -466,7 +472,8 @@
         }
       ],
       "checked": "Validation scripts recompute every answer from the data: SQL is run, Excel answers are recomputed in pandas and regressions are refitted (224 of 228 validated).",
-      "cover": "img/projects/examstudio/cover.webp",
+      "cover": "img/projects/examstudio/card.webp",
+      "screenshot": "img/projects/examstudio/cover.webp",
       "gallery": [
         {
           "src": "img/projects/examstudio/bank.webp",
@@ -760,7 +767,8 @@
         }
       ],
       "checked": "Scripted test runs with a deliberately wrong answer, on the Haiku version and again on the live Gemini site on 01.12.2026; each time the feedback listed it under incorrect points.",
-      "cover": "img/projects/interview-simulator/cover.webp",
+      "cover": "img/projects/interview-simulator/card.webp",
+      "screenshot": "img/projects/interview-simulator/cover.webp",
       "note": "Real interview transcripts are not finished yet; the tests use scripted answers. On the free tier Google may use what is typed, so do not enter anything private."
     },
     {
@@ -800,7 +808,7 @@
           "url": "https://github.com/knbarka-beep/phantom-payee"
         }
       ],
-      "cover": "img/projects/phantom-payee/cover.svg",
+      "cover": "img/projects/phantom-payee/logo.svg",
       "gallery": [
         {
           "src": "img/projects/phantom-payee/main-chart.webp",
@@ -851,6 +859,7 @@
           "Invite codes are long random strings, and an admin can rotate them.",
           "No analytics, no ads and no AI features in the app."
         ],
+        "whyPrivate": "There is no public link and no sign-up: the app holds real people's data, so this page shows a demo made with invented data instead.",
         "demoNote": "Captured from a copy of the app running on my laptop against a local database with an invented group, invented nicknames and placeholder photos. No real data was used.",
         "images": [
           {
@@ -880,7 +889,8 @@
         }
       },
       "checked": "Unit tests and database tests that run the real migrations on a local Postgres against hand-worked answers. I test every slice by hand before it ships.",
-      "cover": "img/projects/bajerbanken/cover.webp"
+      "cover": "img/projects/bajerbanken/logo.png",
+      "screenshot": "img/projects/bajerbanken/cover.webp"
     },
     {
       "slug": "gnier",
@@ -907,7 +917,7 @@
         "problem": "Weekly offer papers show many discounts, but not which ones are real bargains on the things I actually buy, or what to cook from them.",
         "does": [
           "Fetches prices every day and calls something an offer only when it is at least 10 % below the normal price.",
-          "Shows unit price, discount and protein per 10 kr for each product.",
+          "Shows unit price, discount and protein per DKK 10 for each product.",
           "Prices dishes from current prices and builds one shopping list grouped by store.",
           "Alerts me when a product I buy every week is on offer."
         ],
@@ -918,7 +928,8 @@
           "Keys live in the hosting provider's settings, never in the code.",
           "Screenshots come from a design preview with invented products and prices."
         ],
-        "demoNote": "Screens from the app's own design preview, which renders the real views with invented products and prices. Store names are shown as Kæde A and Kæde B. The animation steps through these screenshots; it is not a screen recording.",
+        "whyPrivate": "Gnier is built for one user, me: it sits behind a login and sign-ups are switched off. I do not have a licence to republish the stores' price data, so the app stays private. A public version would need licensed data. This page shows the app's real screens with invented products and prices.",
+        "demoNote": "Screens from the app's own design preview, which renders the real views with invented products and prices. Store names are shown as Kæde A and Kæde B (Danish for Chain A and Chain B). The animation steps through these screenshots; it is not a screen recording.",
         "images": [
           {
             "src": "img/projects/gnier/uge.webp",
@@ -948,7 +959,8 @@
       },
       "checked": "Vitest tests with the AI mocked. Every model answer is validated against a schema and its ingredients re-checked in SQL; prices are never taken from the model.",
       "cost": "About USD 0,80 in AI API calls (my estimate)",
-      "cover": "img/projects/gnier/cover.webp"
+      "cover": "img/projects/gnier/logo.png",
+      "screenshot": "img/projects/gnier/cover.webp"
     }
   ]
 }

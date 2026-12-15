@@ -11,7 +11,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 START, END = "<!-- render:start -->", "<!-- render:end -->"
-ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e6e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E"
+ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231F45D8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='900' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E"
+NEW_TAB = '<span class="vh"> (opens in a new tab)</span>'
+# Logos with too little contrast on their colour sit on a plain white tile.
+LOGO_ON_WHITE = {"phantom-payee"}
+# Pre-paint theme: set the saved choice before the first paint so the page does not flash.
+THEME = '<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>'
 
 
 def e(s):
@@ -22,46 +27,93 @@ def anchor(s):
     return s.lower().replace(" ", "-")
 
 
-def chips(items, label="Tools"):
-    return f'<ul class="chips" aria-label="{label}">' + "".join(f"<li>{e(t)}</li>" for t in items) + "</ul>"
+def ext(url, label, cls=""):
+    c = f' class="{cls}"' if cls else ""
+    return f'<a{c} href="{e(url)}" target="_blank" rel="noopener">{label}{NEW_TAB}</a>'
+
+
+def tech(items):
+    return f'<p class="tech"><span class="vh">Built with: </span>{" · ".join(e(t) for t in items)}</p>'
 
 
 def ul(items):
     return "<ul>" + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>"
 
 
-def status(p):
-    return f'<span class="status {e(anchor(p["status"]))}">{e(p["status"])}</span>'
+def ordered(d):
+    """Projects in the order of the sections, so the home page and previous/next agree."""
+    rank = {s["id"]: i for i, s in enumerate(d["sections"])}
+    return sorted(d["projects"], key=lambda p: rank[p["section"]])
+
+
+def colour(p):
+    """Colour class: each course assignment has its own colour; other sections use the section's."""
+    return "s-" + (anchor(p["group"]) if p.get("group") else p["section"])
+
+
+def filters(p):
+    return p.get("group") and anchor(p["group"]) or p["section"]
+
+
+def nav(up, current=None):
+    here = ' aria-current="page"' if current == "how" else ""
+    return (f'<header class="nav"><div class="nav-inner">\n'
+            f'  <a class="brand" href="{up}index.html">Knut Barka</a>\n'
+            f'  <a href="{up}index.html#course" class="hide-sm">Course work</a>\n'
+            f'  <a href="{up}index.html#finance" class="hide-sm">Finance tools</a>\n'
+            f'  <a href="{up}index.html#private" class="hide-sm">Private apps</a>\n'
+            f'  <a href="{up}how-i-work.html"{here}>How I work with AI</a>\n'
+            f'  <button class="theme" type="button" aria-pressed="false" hidden><span class="theme-label">Dark mode</span></button>\n'
+            f'</div></header>')
 
 
 # Home page
 
 def tile(p, i):
     lazy = ' loading="lazy"' if i > 2 else ""
-    return (f'<a class="tile" href="projects/{e(p["slug"])}.html">'
-            f'<img src="{e(p["cover"])}" alt="" width="1200" height="750"{lazy}>'
-            f'<div class="tile-body"><h4>{e(p["title"])}</h4><p>{e(p["summary"])}</p>'
-            f'<span class="tags">{"".join(f"<span>{e(t)}</span>" for t in p["tags"])}</span></div></a>')
+    img = f'<img src="{e(p["cover"])}" alt="" width="1200" height="750"{lazy}>'
+    if "/logo." in p["cover"]:  # the app's own logo, centred
+        cover = f'<div class="cover logo{" on-white" if p["slug"] in LOGO_ON_WHITE else ""}"><img src="{e(p["cover"])}" alt=""{lazy}></div>'
+    elif p["cover"].endswith(".svg"):
+        cover = f'<div class="cover">{img}</div>'
+    else:  # a screenshot crop (scripts/covers.py), centred on the colour
+        cover = f'<div class="cover shot">{img}</div>'
+    return (f'<a class="tile {colour(p)}" href="projects/{e(p["slug"])}.html">{cover}'
+            f'<h4>{e(p["title"])}</h4><p>{e(p["summary"])}</p>{tech(p["tags"])}</a>')
+
+
+def filter_bar(d, ps):
+    opts = [("all", "All", len(ps))]
+    for s in d["sections"]:
+        for g in s.get("groups") or [None]:
+            key = anchor(g) if g else s["id"]
+            label = g or {"finance": "Finance", "private": "Private"}.get(s["id"], s["title"])
+            opts.append((key, label, sum(1 for p in ps if filters(p) == key)))
+    btns = "".join(f'<button type="button" value="{k}" aria-pressed="{str(k == "all").lower()}">{e(l)} <span class="n">{n}</span></button>'
+                   for k, l, n in opts)
+    return (f'<div class="filter" role="group" aria-label="Show projects" hidden>{btns}</div>'
+            f'<p class="vh filter-status" aria-live="polite"></p>')
 
 
 def home(d):
-    out, i = [], 0
+    ps = ordered(d)
+    out, i = [filter_bar(d, ps)], 0
     for s in d["sections"]:
-        mine = [p for p in d["projects"] if p["section"] == s["id"]]
+        mine = [p for p in ps if p["section"] == s["id"]]
         groups = s.get("groups") or [None]
         body = ""
         for g in groups:
-            ps = [p for p in mine if p.get("group") == g]
             if g:
-                body += f'<h3 class="group" id="{anchor(g)}">{e(g)}</h3>'
+                body += f'<div class="group s-{anchor(g)}" data-f="{anchor(g)}"><h3 id="{anchor(g)}">{e(g)}</h3>'
             body += '<div class="gallery-grid">'
-            for p in ps:
+            for p in (p for p in mine if p.get("group") == g):
                 body += tile(p, i)
                 i += 1
-            body += "</div>"
+            body += "</div>" + ("</div>" if g else "")
+        keys = " ".join(anchor(g) for g in s["groups"]) if s.get("groups") else s["id"]
         out.append(
-            f'<section class="block" id="{e(s["id"])}" aria-labelledby="h-{e(s["id"])}">\n'
-            f'<h2 id="h-{e(s["id"])}">{e(s["title"])}</h2><p class="section-intro">{e(s["intro"])}</p>{body}</section>'
+            f'<section class="block s-{e(s["id"])}" id="{e(s["id"])}" data-f="{keys}" aria-labelledby="h-{e(s["id"])}">\n'
+            f'<div class="block-head"><h2 id="h-{e(s["id"])}">{e(s["title"])}</h2><p>{e(s["intro"])}</p></div>{body}</section>'
         )
     return "\n".join(out)
 
@@ -71,8 +123,7 @@ def home(d):
 def links(items):
     if not items:
         return ""
-    a = "".join(f'<a href="{e(l["url"])}" rel="noopener">{e(l["label"])}<span aria-hidden="true">&nbsp;›</span></a>' for l in items)
-    return f'<div class="links">{a}</div>'
+    return '<div class="links">' + "".join(ext(l["url"], e(l["label"])) for l in items) + "</div>"
 
 
 def block(title, html):
@@ -101,18 +152,18 @@ def page(p, prev, nxt, sec):
     crumbs = [f'<a href="../index.html">Home</a>', f'<a href="../index.html#{e(sec["id"])}">{e(sec["title"])}</a>']
     if p.get("group"):
         crumbs.append(f'<a href="../index.html#{anchor(p["group"])}">{e(p["group"])}</a>')
-    crumbs = '<span aria-hidden="true"> › </span>'.join(crumbs)
+    crumbs = '<span aria-hidden="true"> / </span>'.join(crumbs)
     back = f'../index.html#{anchor(p["group"]) if p.get("group") else e(sec["id"])}'
     built = ul(c["does"]) if c else para(p.get("built"))
     private = ""
     if c:
-        private = block("Security and privacy", ul(c["privacy"])) + "<p>There is no public link and no sign-up: the app holds real people's data, so this page shows a demo made with invented data instead.</p>"
+        private = block("Security and privacy", ul(c["privacy"])) + block("Why it is not public", para(c["whyPrivate"]))
     fig = p.get("figure")
-    if fig:  # reports: key-figure strip and the project's own chart first; the typographic cover stays on the home card
+    if fig:  # reports: key-figure strip and the project's own chart first; the poster cover stays on the home card
         top = f'<p class="keyfig"><strong>{e(fig["value"])}</strong> <span>{e(fig["label"])}</span></p>' + gallery(p, "From the project")
         bottom = ""
     else:
-        top = f'<img class="hero-shot" src="../{e(p["cover"])}" alt="" width="1200" height="750">'
+        top = f'<div class="hero-shot"><img src="../{e(p.get("screenshot", p["cover"]))}" alt="" width="1200" height="750"></div>'
         bottom = gallery(p)
     note = f'<p class="note">{e(p["note"])}</p>' if p.get("note") else ""
     pn = (f'<a class="prev" href="{e(prev["slug"])}.html"><span>Previous</span>{e(prev["title"])}</a>' if prev else "<span></span>")
@@ -125,26 +176,24 @@ def page(p, prev, nxt, sec):
 <title>{e(p["title"])} | Knut Barka, AI projects</title>
 <meta name="description" content="{e(p["summary"])}">
 <link rel="icon" href="{ICON}">
+{THEME}
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="nav-inner">
-  <a class="brand" href="../index.html">Knut Barka</a>
-  <a href="../index.html#finance" class="hide-sm">Finance tools</a>
-  <a href="../index.html#course" class="hide-sm">Course work</a>
-  <a href="../index.html#private" class="hide-sm">Private apps</a>
-  <a href="../how-i-work.html">How I work with AI</a>
-</div></header>
+{nav("../")}
 <main id="main" class="detail">
-<nav class="crumbs" aria-label="Breadcrumb">{crumbs}</nav>
-<div class="page-head">
-  {status(p)}
+<div class="band {colour(p)}"><div class="band-inner">
+  <nav class="crumbs" aria-label="Breadcrumb">{crumbs}</nav>
+  <p class="status">{e(p["status"])}</p>
   <h1>{e(p["title"])}</h1>
   <p class="lead">{e(p["intro"])}</p>
-  {chips(p["stack"])}
+  {tech(p["stack"])}
   {links(p["links"])}{note}
-</div>
+</div></div>
+<div class="body {colour(p)}">
 {top}
 <div class="prose">
   {block("The problem", para(p.get("problem") or c.get("problem")))}
@@ -157,13 +206,14 @@ def page(p, prev, nxt, sec):
   <h2>Status</h2><p>{e(p["status"])}</p>
 </div>
 {bottom}
-<p class="back"><a href="{back}"><span aria-hidden="true">‹&nbsp;</span>Back to {e(p.get("group") or sec["title"])}</a></p>
+<p class="back"><a href="{back}"><span aria-hidden="true">←&nbsp;</span>Back to {e(p.get("group") or sec["title"])}</a></p>
 <nav class="prevnext" aria-label="More projects">{pn}</nav>
+</div>
 </main>
 <footer>
   <span>Knut Barka</span>
   <a href="../how-i-work.html">How I work with AI</a>
-  <a href="https://knutbarka.vercel.app" rel="noopener">CV site</a>
+  {ext("https://knutbarka.vercel.app", "CV site")}
   <span>No cookies, no tracking.</span>
 </footer>
 </body>
@@ -172,7 +222,7 @@ def page(p, prev, nxt, sec):
 
 
 def pages(d):
-    ps, secs = d["projects"], {s["id"]: s for s in d["sections"]}
+    ps, secs = ordered(d), {s["id"]: s for s in d["sections"]}
     return {
         f"projects/{p['slug']}.html": page(p, ps[i - 1] if i else None, ps[i + 1] if i + 1 < len(ps) else None, secs[p["section"]])
         for i, p in enumerate(ps)

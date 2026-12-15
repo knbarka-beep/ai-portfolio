@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Private apps have moved | Knut Barka, AI projects</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e6e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231F45D8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='900' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
 <script>
   // Old links were case.html#bajerbanken and case.html#gnier. The anchor never reaches the server, so this is the only way to send them on.
   var to = { "#bajerbanken": "projects/bajerbanken.html", "#gnier": "projects/gnier.html" }[location.hash];
@@ -16,11 +19,15 @@
 <body>
 <header class="nav"><div class="nav-inner">
   <a class="brand" href="index.html">Knut Barka</a>
+  <a href="index.html#course" class="hide-sm">Course work</a>
+  <a href="index.html#finance" class="hide-sm">Finance tools</a>
+  <a href="index.html#private" class="hide-sm">Private apps</a>
   <a href="how-i-work.html">How I work with AI</a>
+  <button class="theme" type="button" aria-pressed="false" hidden><span class="theme-label">Dark mode</span></button>
 </div></header>
-<main id="main">
-<div class="page-head"><p class="eyebrow">Private apps</p><h1>This page has moved</h1><p class="lead">Each private app now has its own page.</p>
-<p class="pill-links"><a class="btn" href="projects/bajerbanken.html">Bajerbanken</a><a class="btn ghost" href="projects/gnier.html">Gnier</a></p></div>
+<main id="main" class="detail">
+<div class="band s-private"><div class="band-inner"><h1>This page has moved</h1><p class="lead">Each private app now has its own page.</p>
+<div class="links"><a href="projects/bajerbanken.html">Bajerbanken</a><a href="projects/gnier.html">Gnier</a></div></div></div>
 </main>
 </body>
 </html>

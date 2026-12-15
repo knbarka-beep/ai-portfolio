@@ -8,7 +8,7 @@
 | 27.11.2026 | Gnier demo | Used the committed `/dev/design` screenshots (invented data); left out the profile screen. GIF built from 5 existing screenshots. |
 | 27.11.2026 | Site | index.html, how-i-work.html, case.html, assets/, projects.json. axe-core: 0 WCAG A/AA violations on 4 pages × 2 themes × desktop and mobile; no horizontal scroll. Fixed squashed gallery images. |
 | 27.11.2026 | Stopped for image approval | Knut approved the Bajerbanken images; Gnier needed neutral chain labels. |
-| 27.11.2026 | Gnier re-capture | Scratch copy of tilbudsapp without `.env*` and `.git`; two strings changed to "billigere end Kæde B" and "Kæde B-tilbud"; `uge` and `vare` re-captured with the repo's own `scripts/shots.mts` against `/dev/design`. GIF rebuilt. Grep of the site for Rema, Netto, Lidl, Føtex and Coop: no hits. |
+| 27.11.2026 | Gnier re-capture | Scratch copy of tilbudsapp without `.env*` and `.git`; two strings changed to "billigere end Kæde B" and "Kæde B-tilbud"; `uge` and `vare` re-captured with the repo's own `scripts/shots.mts` against `/dev/design`. GIF rebuilt. Grep of the site for the real chain names: no hits. |
 | 27.11.2026 | Clean-up | `npx supabase stop` for the Bajerbanken stack; both scratch copies deleted. |
 | 27.11.2026 | Two more Assignment 1 projects | Added ml-case and annual report fanciness from their notes and case document. |
 | 27.11.2026 | GitHub | Created public repo knbarka-beep/ai-portfolio and pushed. |

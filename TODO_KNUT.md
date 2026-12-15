@@ -22,7 +22,7 @@ Add a value to `projects.json` when you have it, then run `py scripts/render.py`
 - Course projects without a public repo: ml-case, annual-report-fanciness, cx-report, Build-A-Case, Teach the Assistant, Sycophancy, Trendslop, Build-A-Replication. Phantom Payee and the interview simulator are public repos (check them for `.env` and key files before the exam too). If you publish any, first check for `.env`, key files, the help-desk Gmail address and the course teacher's name and email. Build-A-Case has a key file in `server/`.
 - Bajerbanken problem statement: now your own words (28.11.2026). Checked against the source on 28.11.2026: dual photo is in `src/components/camera-capture.tsx` (back camera, then front after a countdown, combined into one 4:5 picture) and is now in "What it does"; counts per beer are on the drink catalogue and drink pages (`/drink`, `drink_totals`, `group_drink_stats`), so that sentence stays.
 - The hero text is mine, except the sentence on checking, which is yours (28.11.2026). Read it aloud once; change it in `index.html` if it does not sound like you.
-- Theme follows the device setting (light or dark). There is no toggle, so nothing is stored in the browser. To show dark mode at the exam, switch the laptop's theme.
+- Theme follows the device setting by default. Every page also has a light/dark button; the choice is stored in the browser (localStorage, key "theme") and nothing else. To reset it, clear the site data for the domain.
 
 ## 4. Before the exam and until February 2027
 
