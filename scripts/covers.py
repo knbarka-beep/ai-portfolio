@@ -229,8 +229,9 @@ def trendslop():
     pc = lambda v: f"{v:.1f}".replace(".", ",") + " %"
     body = vbars([("Trendy", f(full[0]), "sec"), ("Other", f(full[1]), "sec"),
                   ("Trendy", f(one[0]), "pri"), ("Other", f(one[1]), "hi")], 260, 590, 60, 1140, 100, pc)
-    body += cap("facts followed: full block, then one sentence")
-    return svg(body, "25,8 pp", "Bar chart of how often Claude Haiku follows the facts: full fact block 99,5 % when facts favour the trendy option and 96,7 % when they favour the other; one sentence 94,4 % and 68,7 %.")
+    body += cap("answers that follow the facts given")
+    body += t(600, 710, "left: pre-registered. right: exploratory, one sentence", "m", "middle", 38)
+    return svg(body, "2,9 pp", "Bar chart of how often Claude Haiku follows the facts, pre-registered full fact block 99,5 % when facts favour the trendy option and 96,7 % when they favour the other; exploratory one sentence 94,4 % and 68,7 %.")
 
 
 # 9. Build-A-LLM: training loss, redrawn from the training log
@@ -275,8 +276,8 @@ def phantom():
     names = ["1", "2", "3", "4", "5", "6"]
     cls = ["sec", "sec", "sec", "pri", "sec", "pri"]
     body = vbars([(n, v, c) for n, v, c in zip(names, vals, cls)], 260, 590, 60, 1140, 100, lambda v: f"{v:.0f} %")
-    body += cap("honest invoices stopped, control levels 1 to 6")
-    return svg(body, "0 of 840 frauds paid", "Bar chart of honest invoices stopped by the AI checker at six control levels: 90, 85, 50, 5, 90 and 5 percent. None of 840 hidden-text invoices was paid to the fraudster at any level.")
+    body += cap("honest invoices stopped, levels 1 to 6 (calls)")
+    return svg(body, "Hidden text: 0 of 840 paid", "Bar chart of honest invoices stopped by the AI checker at six control levels: 90, 85, 50, 5, 90 and 5 percent of calls. None of 840 hidden-text calls was paid to the fraudster at any level.")
 
 
 COVERS = {"invoice-extraction": invoice, "ml-case": sheep, "annual-report-fanciness": fanciness, "build-a-case": sanctions,

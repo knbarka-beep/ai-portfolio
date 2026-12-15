@@ -48,4 +48,3 @@ Add a value to `projects.json` when you have it, then run `py scripts/render.py`
 - Trendslop card: I could not find any file about "two independent AI reviews", so the card does not mention them. Add a line to `checked` if they exist and you have the notes.
 - Phantom Payee card: new, from README, LOG and results. Hours are in LOG.md but not on the card.
 - Interview simulator: the card now says Gemini free tier and that real transcripts are not finished.
-- The footer of every page links to the CV site (template, unchanged). Remove it in `scripts/render.py` if you do not want that link.
