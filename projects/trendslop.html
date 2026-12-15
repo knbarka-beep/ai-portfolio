@@ -20,22 +20,22 @@
 <main id="main" class="detail">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> › </span><a href="../index.html#course">Course work</a><span aria-hidden="true"> › </span><a href="../index.html#assignment-3">Assignment 3</a></nav>
 <div class="page-head">
-  <span class="status in-progress">In progress</span>
+  <span class="status done">Done</span>
   <h1>Trendslop</h1>
-  <p class="lead">Does an LLM give strategic advice that fits the context, or the fashionable answer? A replication of Romasanta, Thomas and Levina (2026) with an audit test.</p>
+  <p class="lead">Does an LLM give strategic advice that fits the context, or the fashionable answer? A replication of Romasanta, Thomas and Levina (2026) with matched scenarios and a pre-registered audit test.</p>
   <ul class="chips" aria-label="Tools"><li>Python</li><li>Claude API</li></ul>
   
 </div>
-<p class="keyfig"><strong>Context or fashion?</strong> <span>strategic advice from an LLM, in progress</span></p>
+<p class="keyfig"><strong>25,8 pp</strong> <span>more answers follow trendy than untrendy facts when only one sentence is shown (full facts: 2,9 pp)</span></p>
 <div class="prose">
   <h2>The problem</h2><p>Does an LLM give context-specific strategic advice, or the fashionable answer?</p>
-  <h2>What I built</h2><p>Replication of Romasanta, Thomas and Levina (2026) plus an audit test.</p>
+  <h2>What I built</h2><p>Replication of Romasanta, Thomas and Levina (2026) on Claude Haiku 5.5, with matched scenarios that have a known correct answer, a version showing one fact sentence at a time, a perception test and four audit tensions.</p>
+  <h2>How AI was used</h2><p>Claude Haiku 5.5 gives forced-choice strategic advice in both option orders (Sonnet 5.5 only without context). Claude Opus 5.5 drafted the scenarios to a fixed specification. Haiku also rated which option each of 126 fact sentences supports.</p>
+  <h2>How it was checked</h2><p>Two blind checks by me, naming which side the facts favour. Check 1: 10 of 10 matched, so the main runs went ahead. Check 2: 4 of 4 full cases but only 2 of 4 weak-fact (one-sentence) cases, below my gate of 3 of 4, so the one-sentence result is a hypothesis, not directional evidence. A perception test with Haiku on the 126 sentences, and a script that checks every scenario&#x27;s structure and length.</p>
+  <h2>Key result</h2><p>With full fact blocks Haiku followed the facts both ways (99,5 % for trendy, 96,7 % for untrendy, asymmetry 2,9 pp [0,0; 6,7]), so the pre-registered test did not find trendslop. With one sentence the asymmetry was 25,8 pp [15,9; 36,5], but blind check 2 scored 2 of 4 on the weak-facts items and missed its gate. Without context Haiku chose the trendy side in 92 to 100 % of answers in five of seven tensions. In auditing the pooled asymmetry was 13,3 pp [5,0; 20,8] and rests on one scenario.</p>
+  <h2>Cost</h2><p>About USD 0,94 in API fees</p>
   
-  <h2>How it was checked</h2><p>check_scenarios.py checks every scenario&#x27;s structure and length. A blind human check of the scenarios comes before the main parts run.</p>
-  
-  <h2>Cost</h2><p>About USD 0,56 so far</p>
-  
-  <h2>Status</h2><p>In progress</p>
+  <h2>Status</h2><p>Done</p>
 </div>
 
 <p class="back"><a href="../index.html#assignment-3"><span aria-hidden="true">‹&nbsp;</span>Back to Assignment 3</a></p>

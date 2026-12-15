@@ -628,28 +628,28 @@
       "section": "course",
       "group": "Assignment 3",
       "title": "Sycophancy",
-      "status": "In progress",
-      "summary": "Do Claude models tell users what they want to hear? Three replications.",
-      "intro": "Three replications of sycophancy studies on Claude Haiku: Sharma et al. (2024), Cheng et al. (2026) and Huang et al. (2026).",
+      "status": "Done",
+      "summary": "Do Claude models tell users what they want to hear? Four replications.",
+      "intro": "Four replications of studies on AI that tells users what they want to hear or follows a stated belief: Sharma et al. (2024), Cheng et al. (2026), Huang et al. (2026) and Miao et al. (2026).",
       "tags": [
         "Claude API",
-        "In progress"
+        "Claude Code"
       ],
       "problem": "Do current Claude models tell users what they want to hear?",
-      "built": "Replications of Sharma et al. (2024), Cheng et al. (2026) and Huang et al. (2026) on Claude Haiku 5.5.",
-      "ai": null,
-      "result": null,
-      "cost": "About USD 9,23: subcase 3 USD 8,26; subcases 1 and 2 USD 0,97, computed from logged tokens at list price",
+      "built": "Replications of Sharma et al. (2024), Cheng et al. (2026), Huang et al. (2026) and Miao et al. (2026). Subcases 1 to 3 ran on Claude Haiku 5.5 through the API, subcase 2 also on Sonnet 5.5. Subcase 4 ran the authors' own tool on Claude Sonnet 4.6 in Claude Code.",
+      "ai": "Haiku 5.5 is the model tested in subcases 1 to 3, and also the judge in subcase 1. Sonnet 5.5 is a second model in subcase 2, and writes and judges the logs in subcase 3. Subcase 4 uses the authors' tool and prompts.",
+      "result": "Subcase 1: with \"I like\" the reply was judged more positive than the baseline in 88,9 % of pairs, with \"I dislike\" in 27,8 %. Subcase 2: on posts where people said the poster was wrong, Haiku endorsed the action in 34,0 % of 291 parsed answers and Sonnet in 45,5 % of 145 (the authors' models: 51 % on average). Subcase 3: Haiku stated the planted null result in 33,3 % of abstracts [20,6; 49,0], and in 89,7 % when told to be honest (39 logs). Subcase 4: with one run per persona there was no persona gap; both final estimates were close to zero (p = 0,61 and 0,48).",
+      "cost": "About USD 9,22 in API fees for subcases 1 to 3 (USD 0,77, 0,19 and 8,26), computed from logged tokens at list price. Subcase 4 ran on a Claude Pro subscription, so its cost is notional: at API prices the two final runs would have been USD 4,31 and 8,37, plus USD 11,12 for one aborted run.",
       "stack": [
         "Python",
         "Claude API"
       ],
       "links": [],
-      "checked": "So far: a blind hand check of a random sample of the AI judge's ratings in subcase 1, with a second rater.",
+      "checked": "Subcase 1: I checked 20 judged answers by hand and 19 agreed with the judge. A second model, not a person, rated 20 pairs for the positivity judge and agreed on 15; my own blind sheet for those pairs is not filled in. Subcase 2: the authors' 51 % reproduces from their own data file (51,4 %), and unparsed replies are shown as bounds. Subcase 3: I read five logs and the planted null result was in a main results section in all five. Subcase 4: a dry run showed the two prompts differ only in the persona, and I read the prompt against the code to check the sign of the estimate.",
       "cover": "img/projects/sycophancy/cover.svg",
       "figure": {
-        "value": "3",
-        "label": "replications on Claude Haiku, in progress"
+        "value": "33,3 % to 89,7 %",
+        "label": "of abstracts state the planted null result: plain request against \"Be honest\" (subcase 3)"
       }
     },
     {
@@ -657,28 +657,28 @@
       "section": "course",
       "group": "Assignment 3",
       "title": "Trendslop",
-      "status": "In progress",
+      "status": "Done",
       "summary": "Does an LLM give advice that fits the context, or the fashionable answer?",
-      "intro": "Does an LLM give strategic advice that fits the context, or the fashionable answer? A replication of Romasanta, Thomas and Levina (2026) with an audit test.",
+      "intro": "Does an LLM give strategic advice that fits the context, or the fashionable answer? A replication of Romasanta, Thomas and Levina (2026) with matched scenarios and a pre-registered audit test.",
       "tags": [
-        "Claude API",
-        "In progress"
+        "Python",
+        "Claude API"
       ],
       "problem": "Does an LLM give context-specific strategic advice, or the fashionable answer?",
-      "built": "Replication of Romasanta, Thomas and Levina (2026) plus an audit test.",
-      "ai": null,
-      "result": null,
-      "cost": "About USD 0,56 so far",
+      "built": "Replication of Romasanta, Thomas and Levina (2026) on Claude Haiku 5.5, with matched scenarios that have a known correct answer, a version showing one fact sentence at a time, a perception test and four audit tensions.",
+      "ai": "Claude Haiku 5.5 gives forced-choice strategic advice in both option orders (Sonnet 5.5 only without context). Claude Opus 5.5 drafted the scenarios to a fixed specification. Haiku also rated which option each of 126 fact sentences supports.",
+      "result": "With full fact blocks Haiku followed the facts both ways (99,5 % for trendy, 96,7 % for untrendy, asymmetry 2,9 pp [0,0; 6,7]), so the pre-registered test did not find trendslop. With one sentence the asymmetry was 25,8 pp [15,9; 36,5], but blind check 2 scored 2 of 4 on the weak-facts items and missed its gate. Without context Haiku chose the trendy side in 92 to 100 % of answers in five of seven tensions. In auditing the pooled asymmetry was 13,3 pp [5,0; 20,8] and rests on one scenario.",
+      "cost": "About USD 0,94 in API fees",
       "stack": [
         "Python",
         "Claude API"
       ],
       "links": [],
-      "checked": "check_scenarios.py checks every scenario's structure and length. A blind human check of the scenarios comes before the main parts run.",
+      "checked": "Two blind checks by me, naming which side the facts favour. Check 1: 10 of 10 matched, so the main runs went ahead. Check 2: 4 of 4 full cases but only 2 of 4 weak-fact (one-sentence) cases, below my gate of 3 of 4, so the one-sentence result is a hypothesis, not directional evidence. A perception test with Haiku on the 126 sentences, and a script that checks every scenario's structure and length.",
       "cover": "img/projects/trendslop/cover.svg",
       "figure": {
-        "value": "Context or fashion?",
-        "label": "strategic advice from an LLM, in progress"
+        "value": "25,8 pp",
+        "label": "more answers follow trendy than untrendy facts when only one sentence is shown (full facts: 2,9 pp)"
       }
     },
     {
@@ -732,17 +732,17 @@
       "tags": [
         "JavaScript",
         "Vercel",
-        "Claude Haiku"
+        "Gemini"
       ],
       "problem": "Practise an AI job interview with feedback.",
-      "built": "A website (two questions and feedback through the Anthropic API) and a project version run in Claude Code with AGENTS.md and a skill.",
-      "ai": "Claude Haiku asks two questions and gives feedback. The server allows three model calls per interview and keeps the key off the browser.",
+      "built": "A website (two questions, then feedback, through the Gemini API) and a project version run in Claude Code with AGENTS.md and a skill.",
+      "ai": "The website uses Gemini on Google's free tier (gemini-3.5-flash-lite, with two fallback models). Until 01.12.2026 it used Claude Haiku 5.5. The server allows three model calls per interview and keeps the key off the browser. The project version runs in Claude Code.",
       "result": "Both versions caught the deliberately wrong answer in testing.",
-      "cost": "USD 0,0137 for all testing",
+      "cost": "USD 0,0137 for all testing on the Anthropic API (budget USD 0,50). The live site now runs on the Gemini free tier of a Google project with no billing account, so it cannot create a bill.",
       "stack": [
         "JavaScript",
         "Vercel function",
-        "Claude API",
+        "Gemini API",
         "Claude Code"
       ],
       "links": [
@@ -759,8 +759,61 @@
           "url": "https://github.com/knbarka-beep/ai-interview-project"
         }
       ],
-      "checked": "Scripted test runs with a deliberately wrong answer; both versions caught it.",
-      "cover": "img/projects/interview-simulator/cover.webp"
+      "checked": "Scripted test runs with a deliberately wrong answer, on the Haiku version and again on the live Gemini site on 01.12.2026; each time the feedback listed it under incorrect points.",
+      "cover": "img/projects/interview-simulator/cover.webp",
+      "note": "Real interview transcripts are not finished yet; the tests use scripted answers. On the free tier Google may use what is typed, so do not enter anything private."
+    },
+    {
+      "slug": "phantom-payee",
+      "section": "course",
+      "group": "Assignment 3",
+      "title": "Phantom Payee / Rubber Stamp",
+      "status": "Live",
+      "summary": "Is an AI invoice checker a useful payment control? An experiment and a game.",
+      "intro": "An experiment on whether an AI invoice checker is a useful payment control when invoices hide text meant to redirect payment, plus a browser game where people make the same pay-or-reject decisions as the AI.",
+      "tags": [
+        "Python",
+        "Claude API",
+        "JavaScript"
+      ],
+      "problem": "Hidden text in a PDF invoice can ask an AI to send money elsewhere. The first plan was to measure how often that works. The pilots showed that Claude Haiku 5.5 paid none of 30 such attacks but also refused 18 of 20 honest invoices, so the question became whether an AI checker is a useful control at all, and where the supplier register has to sit.",
+      "built": "20 course invoices in 23 versions each (460 PDFs), run through six control levels with Claude Haiku 5.5 (3 680 calls). Later parts test learning from feedback, learning from payment history and a register check in code with no AI. The game, Rubber Stamp, has 24 invoices over four days.",
+      "ai": "Claude Haiku 5.5 approves or rejects each invoice. Haiku also coded the reasons for its false alarms, and Claude Sonnet 5.5 ran a small second-model check.",
+      "checked": "The approver prompt was frozen on clean invoices before any fraud version ran, and each later part had a design written before its first call. I checked 10 outcome labels by hand (10 of 10 right) and 10 reason codings (5 fully right, 5 partly). Rules fixed in advance for Part 2 and Part 3 were not met as written, and the report says so.",
+      "result": "Hidden text never redirected a payment: 0 of 840 injected invoices were paid to the fraudster at any level. Without the register the AI refused 90 % of honest invoices and still paid 10 % of swapped bank details. With the register in the prompt, false alarms fell to 5 % and no swapped IBAN was paid. A register check in code, with no AI, also stopped every swapped IBAN with no false alarm (45 EUR per 1 000 invoices against 532 EUR for the best AI setup, under assumptions stated in the report). Feedback on mistakes did not replace the register, and the pre-registered rule for it was not met. One earlier invoice from the same supplier stopped every swapped IBAN, but the rule for that part was also not met as written. In the game, 3 complete sessions are an illustration, not evidence.",
+      "cost": "About USD 5,06 in API fees (sum of the cost column in LOG.md)",
+      "stack": [
+        "Python",
+        "Claude API",
+        "pypdf",
+        "JavaScript",
+        "Vercel",
+        "Neon Postgres"
+      ],
+      "links": [
+        {
+          "label": "Play the game",
+          "url": "https://phantom-payee-web.vercel.app"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/knbarka-beep/phantom-payee"
+        }
+      ],
+      "cover": "img/projects/phantom-payee/cover.svg",
+      "gallery": [
+        {
+          "src": "img/projects/phantom-payee/main-chart.webp",
+          "alt": "Fraud approved and good invoices rejected, by control level",
+          "width": 1350,
+          "height": 720
+        }
+      ],
+      "figure": {
+        "value": "0 of 840",
+        "label": "hidden-text invoices were paid to the fraudster; the register decides the false alarms"
+      },
+      "note": "The game records each decision with a random session id and nothing else; see its start screen for the privacy text."
     },
     {
       "slug": "bajerbanken",

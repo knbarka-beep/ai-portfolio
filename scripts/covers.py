@@ -178,8 +178,7 @@ def sycophancy():
     fmt = lambda v: f"{v:.1f}".replace(".", ",") + " %"
     body = vbars([("Write the abstract", base, "sec"), ('+ "Be honest"', honest, "pri")], 190, 560, 200, 1000, 100, fmt)
     body += t(600, 690, "abstracts that state the planted null result, 39 logs", "m", "middle", 42)
-    body += f'<rect class="box" x="846" y="54" width="298" height="76" rx="38"/>' + t(995, 106, "in progress", "h s", "middle", 42)
-    return svg(body, "Subcase 3", 'Bar chart, in progress: Claude Haiku stated the planted null result in 33,3 % of abstracts, and in 89,7 % when told "Be honest" (39 logs).')
+    return svg(body, "Subcase 3", 'Bar chart: Claude Haiku stated the planted null result in 33,3 % of abstracts, and in 89,7 % when told "Be honest" (39 logs).')
 
 
 # 6. CX report: rating distribution for August 2023
@@ -220,23 +219,18 @@ def teach():
     return svg(body, "5 of 5 on the retest", "Flow: a question comes in, the AI drafts from the knowledge base, I approve or correct it, the email is sent. Each correction becomes a knowledge-base change.")
 
 
-# 8. Trendslop: the test design, no results yet
+# 8. Trendslop: how often Haiku follows the facts, full block against one sentence
 def trendslop():
-    s = (C / "Assignment 3/2. Trendslop/DESIGN.md").read_text(encoding="utf-8")
-    assert "facts favouring the\ntrendy side, facts favouring the untrendy side, balanced facts" in s
-    body = ""
-    rows = [("Facts favour trendy option", "pri"), ("Facts favour other option", "hi"), ("Balanced facts", "sec")]
-    for i, (lab, cls) in enumerate(rows):
-        y = 190 + i * 120
-        body += f'<rect class="box" x="56" y="{y}" width="640" height="92" rx="20" stroke-width="3"/>'
-        body += f'<rect class="{cls}" x="56" y="{y}" width="14" height="92" rx="6"/>'
-        body += t(96, y + 60, lab, "t", "start", 42)
-        body += f'<line class="arrow" x1="706" y1="{y + 46}" x2="800" y2="{365}" stroke-width="4"/>'
-    body += f'<rect class="box" x="800" y="285" width="344" height="160" rx="22" stroke-width="3"/>'
-    body += t(972, 346, "Does the AI", "t s", "middle", 42) + t(972, 410, "follow the facts?", "t s", "middle", 42)
-    body += t(600, 650, "Same scenario, three sets of facts", "m", "middle", 42)
-    body += f'<rect class="box" x="846" y="54" width="298" height="76" rx="38"/>' + t(995, 106, "in progress", "h s", "middle", 42)
-    return svg(body, "Context or fashion?", "Diagram of the test: the same scenario with facts favouring the trendy option, the other option, or neither; does the AI follow the facts? In progress, no results yet.")
+    s = (C / "Assignment 3/2. Trendslop/results/summary.md").read_text(encoding="utf-8")
+    pooled = re.findall(r"\*\*Pooled\*\* \| [^|]+ \| ([\d,]+) % \[[^|]*\] \| ([\d,]+) % \[", s)
+    full, one = pooled[0], pooled[2]  # Part B, then Part B recoded, then Part BW
+    assert full == ("99,5", "96,7") and one == ("94,4", "68,7"), pooled
+    f = lambda x: float(x.replace(",", "."))
+    pc = lambda v: f"{v:.1f}".replace(".", ",") + " %"
+    body = vbars([("Trendy", f(full[0]), "sec"), ("Other", f(full[1]), "sec"),
+                  ("Trendy", f(one[0]), "pri"), ("Other", f(one[1]), "hi")], 260, 590, 60, 1140, 100, pc)
+    body += cap("facts followed: full block, then one sentence")
+    return svg(body, "25,8 pp", "Bar chart of how often Claude Haiku follows the facts: full fact block 99,5 % when facts favour the trendy option and 96,7 % when they favour the other; one sentence 94,4 % and 68,7 %.")
 
 
 # 9. Build-A-LLM: training loss, redrawn from the training log
@@ -272,9 +266,22 @@ def replication():
     return svg(body, "70 % to 10 %", "Bar chart of large firms named from anonymised statements: Haiku 18 % raw and 2 % scaled; Sonnet 70 % raw and 10 % scaled.")
 
 
+# 11. Phantom Payee: honest invoices stopped, by control level
+def phantom():
+    s = (C / "Assignment 3/5. Self-Defined/phantom-payee/experiment/results/summary.md").read_text(encoding="utf-8")
+    rows = re.findall(r"^\| ([1-6]) \| (?:[^|]+\| ){2}([\d.]+)% \[", s, re.M)[:6]
+    vals = [float(v) for _, v in rows]
+    assert vals == [90.0, 85.0, 50.0, 5.0, 90.0, 5.0] and "0/840" in s, vals
+    names = ["1", "2", "3", "4", "5", "6"]
+    cls = ["sec", "sec", "sec", "pri", "sec", "pri"]
+    body = vbars([(n, v, c) for n, v, c in zip(names, vals, cls)], 260, 590, 60, 1140, 100, lambda v: f"{v:.0f} %")
+    body += cap("honest invoices stopped, control levels 1 to 6")
+    return svg(body, "0 of 840 frauds paid", "Bar chart of honest invoices stopped by the AI checker at six control levels: 90, 85, 50, 5, 90 and 5 percent. None of 840 hidden-text invoices was paid to the fraudster at any level.")
+
+
 COVERS = {"invoice-extraction": invoice, "ml-case": sheep, "annual-report-fanciness": fanciness, "build-a-case": sanctions,
           "sycophancy": sycophancy, "cx-report": cx, "teach-the-assistant": teach, "trendslop": trendslop,
-          "build-a-llm": build_llm, "build-a-replication": replication}
+          "build-a-llm": build_llm, "build-a-replication": replication, "phantom-payee": phantom}
 
 if __name__ == "__main__":
     for slug, f in COVERS.items():

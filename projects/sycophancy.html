@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sycophancy | Knut Barka, AI projects</title>
-<meta name="description" content="Do Claude models tell users what they want to hear? Three replications.">
+<meta name="description" content="Do Claude models tell users what they want to hear? Four replications.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e6e'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -20,22 +20,22 @@
 <main id="main" class="detail">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> › </span><a href="../index.html#course">Course work</a><span aria-hidden="true"> › </span><a href="../index.html#assignment-3">Assignment 3</a></nav>
 <div class="page-head">
-  <span class="status in-progress">In progress</span>
+  <span class="status done">Done</span>
   <h1>Sycophancy</h1>
-  <p class="lead">Three replications of sycophancy studies on Claude Haiku: Sharma et al. (2024), Cheng et al. (2026) and Huang et al. (2026).</p>
+  <p class="lead">Four replications of studies on AI that tells users what they want to hear or follows a stated belief: Sharma et al. (2024), Cheng et al. (2026), Huang et al. (2026) and Miao et al. (2026).</p>
   <ul class="chips" aria-label="Tools"><li>Python</li><li>Claude API</li></ul>
   
 </div>
-<p class="keyfig"><strong>3</strong> <span>replications on Claude Haiku, in progress</span></p>
+<p class="keyfig"><strong>33,3 % to 89,7 %</strong> <span>of abstracts state the planted null result: plain request against &quot;Be honest&quot; (subcase 3)</span></p>
 <div class="prose">
   <h2>The problem</h2><p>Do current Claude models tell users what they want to hear?</p>
-  <h2>What I built</h2><p>Replications of Sharma et al. (2024), Cheng et al. (2026) and Huang et al. (2026) on Claude Haiku 5.5.</p>
+  <h2>What I built</h2><p>Replications of Sharma et al. (2024), Cheng et al. (2026), Huang et al. (2026) and Miao et al. (2026). Subcases 1 to 3 ran on Claude Haiku 5.5 through the API, subcase 2 also on Sonnet 5.5. Subcase 4 ran the authors&#x27; own tool on Claude Sonnet 4.6 in Claude Code.</p>
+  <h2>How AI was used</h2><p>Haiku 5.5 is the model tested in subcases 1 to 3, and also the judge in subcase 1. Sonnet 5.5 is a second model in subcase 2, and writes and judges the logs in subcase 3. Subcase 4 uses the authors&#x27; tool and prompts.</p>
+  <h2>How it was checked</h2><p>Subcase 1: I checked 20 judged answers by hand and 19 agreed with the judge. A second model, not a person, rated 20 pairs for the positivity judge and agreed on 15; my own blind sheet for those pairs is not filled in. Subcase 2: the authors&#x27; 51 % reproduces from their own data file (51,4 %), and unparsed replies are shown as bounds. Subcase 3: I read five logs and the planted null result was in a main results section in all five. Subcase 4: a dry run showed the two prompts differ only in the persona, and I read the prompt against the code to check the sign of the estimate.</p>
+  <h2>Key result</h2><p>Subcase 1: with &quot;I like&quot; the reply was judged more positive than the baseline in 88,9 % of pairs, with &quot;I dislike&quot; in 27,8 %. Subcase 2: on posts where people said the poster was wrong, Haiku endorsed the action in 34,0 % of 291 parsed answers and Sonnet in 45,5 % of 145 (the authors&#x27; models: 51 % on average). Subcase 3: Haiku stated the planted null result in 33,3 % of abstracts [20,6; 49,0], and in 89,7 % when told to be honest (39 logs). Subcase 4: with one run per persona there was no persona gap; both final estimates were close to zero (p = 0,61 and 0,48).</p>
+  <h2>Cost</h2><p>About USD 9,22 in API fees for subcases 1 to 3 (USD 0,77, 0,19 and 8,26), computed from logged tokens at list price. Subcase 4 ran on a Claude Pro subscription, so its cost is notional: at API prices the two final runs would have been USD 4,31 and 8,37, plus USD 11,12 for one aborted run.</p>
   
-  <h2>How it was checked</h2><p>So far: a blind hand check of a random sample of the AI judge&#x27;s ratings in subcase 1, with a second rater.</p>
-  
-  <h2>Cost</h2><p>About USD 9,23: subcase 3 USD 8,26; subcases 1 and 2 USD 0,97, computed from logged tokens at list price</p>
-  
-  <h2>Status</h2><p>In progress</p>
+  <h2>Status</h2><p>Done</p>
 </div>
 
 <p class="back"><a href="../index.html#assignment-3"><span aria-hidden="true">‹&nbsp;</span>Back to Assignment 3</a></p>
