@@ -764,12 +764,20 @@
         {
           "label": "Project code",
           "url": "https://github.com/knbarka-beep/ai-interview-project"
+        },
+        {
+          "label": "Website transcript",
+          "url": "https://github.com/knbarka-beep/ai-interview-web/blob/main/transcripts/interview_2026-12-16_1222.md"
+        },
+        {
+          "label": "Project transcript",
+          "url": "https://github.com/knbarka-beep/ai-interview-project/blob/main/transcripts/interview_2026-12-16_1308.md"
         }
       ],
-      "checked": "Scripted test runs with a deliberately wrong answer, on the Haiku version and again on the live Gemini site on 01.12.2026; each time the feedback listed it under incorrect points.",
+      "checked": "Scripted test runs with a deliberately wrong answer, on the Haiku version and again on the live Gemini site on 01.12.2026; each time the feedback listed it under incorrect points. I also did one real interview in each version on 16.12.2026 and compared the feedback with the course notes. The website grader missed one wrong alternative, and the project version skipped a follow-up question that its instructions require.",
       "cover": "img/projects/interview-simulator/card.webp",
       "screenshot": "img/projects/interview-simulator/cover.webp",
-      "note": "Real interview transcripts are not finished yet; the tests use scripted answers. On the free tier Google may use what is typed, so do not enter anything private."
+      "note": "On the free tier Google may use what is typed, so do not enter anything private."
     },
     {
       "slug": "phantom-payee",

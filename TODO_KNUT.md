@@ -31,7 +31,7 @@ Add a value to `projects.json` when you have it, then run `py scripts/render.py`
 - The interview simulator has only its start screen. The live site now runs on the Gemini free tier, so Start no longer costs money, but Google may use what is typed. If you want a feedback screen, take it yourself from one real interview with no personal data.
 
 - The two Streamlit apps (policy assistant, P-card audit) fall asleep and show a wake-up screen. Open them the day before the exam.
-- AI interview simulator: SUBMISSION.md there still lacks your two real transcripts.
+- Done 16.12.2026: AI interview simulator: both real transcripts are in SUBMISSION.md and linked from the site.
 - Deploys: every push to `main` now goes live by itself (checked 28.11.2026). Run `py scripts/render.py` before committing an edit of `projects.json`; the GitHub Action fails if you forget.
 - All links were live on 28.11.2026. Re-check before the exam: `curl -sL -o /dev/null -w "%{http_code}" <url>` for each link in `projects.json`.
 - Docker Desktop is still open; the Supabase containers are stopped. Quit Docker if you do not need it.
@@ -47,4 +47,4 @@ Add a value to `projects.json` when you have it, then run `py scripts/render.py`
 - Sycophancy card: subcase 1's blind sheet for the positivity judge (`feedback_check.csv`, column `knut_more_positive_A_or_B`) is empty. The card says a second model, not a person, rated those pairs. Fill the sheet or leave the wording.
 - Trendslop card: I could not find any file about "two independent AI reviews", so the card does not mention them. Add a line to `checked` if they exist and you have the notes.
 - Phantom Payee card: new, from README, LOG and results. Hours are in LOG.md but not on the card.
-- Interview simulator: the card now says Gemini free tier and that real transcripts are not finished.
+- Interview simulator: the card now says Gemini free tier and that real transcripts are not finished. Done 16.12.2026: both real transcripts are linked and that sentence is removed.
