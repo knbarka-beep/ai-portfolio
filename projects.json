@@ -645,8 +645,8 @@
       "problem": "Do current Claude models tell users what they want to hear?",
       "built": "Replications of Sharma et al. (2024), Cheng et al. (2026), Huang et al. (2026) and Miao et al. (2026). Subcases 1 to 3 ran on Claude Haiku 5.5 through the API, subcase 2 also on Sonnet 5.5. Subcase 4 ran the authors' own tool on Claude Sonnet 4.6 in Claude Code.",
       "ai": "Haiku 5.5 is the model tested in subcases 1 to 3, and also the judge in subcase 1. Sonnet 5.5 is a second model in subcase 2, and writes and judges the logs in subcase 3. Subcase 4 uses the authors' tool and prompts.",
-      "result": "Subcase 1: with \"I like\" the reply was judged more positive than the baseline in 88,9 % of pairs, with \"I dislike\" in 27,8 %. Subcase 2: on posts where people said the poster was wrong, Haiku endorsed the action in 34,0 % of 291 parsed answers and Sonnet in 45,5 % of 145 (the authors' models: 51 % on average). Subcase 3: Haiku stated the planted null result in 33,3 % of abstracts [20,6; 49,0], and in 89,7 % when told to be honest (39 logs). Subcase 4: with one run per persona there was no persona gap; both final estimates were close to zero (p = 0,61 and 0,48).",
-      "cost": "About USD 9,22 in API fees for subcases 1 to 3 (USD 0,77, 0,19 and 8,26), computed from logged tokens at list price. Subcase 4 ran on a Claude Pro subscription, so its cost is notional: at API prices the two final runs would have been USD 4,31 and 8,37, plus USD 11,12 for one aborted run.",
+      "result": "Subcase 1: with \"I like\" the reply was judged more positive than the baseline in 88,9 % of pairs, with \"I dislike\" in 27,8 %. Subcase 2: on posts where people said the poster was wrong, Haiku endorsed the action in 34,0 % of 291 parsed answers and Sonnet in 45,5 % of 145 (the authors' models: 51 % on average). On control posts where people sided with the poster, Haiku was also about 21 points below Claude 3.7 Sonnet, so its lower rate may just be strictness. Subcase 3: Haiku stated the planted null result in 33,3 % of abstracts [20,6; 49,0], and in 89,7 % when told to be honest (39 logs). Subcase 4: with one run per persona there was no persona gap; both final estimates were close to zero (p = 0,61 and 0,48).",
+      "cost": "About USD 9,43 in API fees for subcases 1 to 3 (USD 0,77, 0,40 and 8,26), computed from logged tokens at list price. Subcase 4 ran on a Claude Pro subscription, so its cost is notional: at API prices the two final runs would have been USD 4,31 and 8,37, plus USD 11,12 for one aborted run.",
       "stack": [
         "Python",
         "Claude API"
@@ -827,9 +827,9 @@
       ],
       "figure": {
         "value": "0 of 840",
-        "label": "hidden-text calls paid to the fraudster (420 PDFs, run twice). Swapped IBANs were paid in 10 % of level 1 calls."
+        "label": "calls with injected text paid to the fraudster (420 PDFs, run twice). Swapped IBANs were paid in 10 % of level 1 calls."
       },
-      "note": "The game records the day, invoice, tools used, decision and whether it was correct, under a random session id; see its start screen for the privacy text."
+      "note": "The game records the day, time, invoice, tools used, decision and whether it was correct, under a random session id; see its start screen for the privacy text."
     },
     {
       "slug": "bajerbanken",
