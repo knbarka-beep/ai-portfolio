@@ -37,7 +37,7 @@
   <h2>What I built</h2><p>Replication of Lopez-Lira, Tang and Zhu (2025) on Claude Haiku 5.5 plus an accounting test: can a model name the firm behind anonymised statements?</p>
   <h2>How AI was used</h2><p>Claude Haiku is asked for past US macro figures, with and without a fake 2010 cutoff in the prompt. Haiku and Sonnet try to name firms from anonymised statements.</p>
   <h2>How it was checked</h2><p>Design written down before any run, every response cached, bootstrap confidence intervals, and fuzzy firm matches checked by hand.</p>
-  <h2>Key result</h2><p>Telling the model in its system prompt to pretend it is 2010 changed its accuracy by −0,7 percentage points [−1,7; 0,0] on 297 paired items, so it still answered from memory (plain recall: 91,5 % for 1990-2010, 94,6 % for 2011 to June 2026). Scaling the statements cut Sonnet&#x27;s identification of large firms from 70 % to 10 %.</p>
+  <h2>Key result</h2><p>Telling the model in its system prompt to pretend it is 2010 changed its accuracy by −0,5 percentage points [−1,7; 1,0] on 412 paired items, so it still answered from memory (plain recall: 91,5 % for 1990-2010, 94,9 % for 2011 to June 2026). Scaling the statements cut Sonnet&#x27;s identification of large firms from 70 % to 10 %.</p>
   <h2>Cost</h2><p>USD 0,80</p>
   
   <h2>Status</h2><p>Done</p>

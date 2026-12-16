@@ -2,3 +2,6 @@
 .env*
 *.tgz
 __pycache__/
+DEFENCE_NOTES.md
+PROJECTS.md
+TODO_KNUT.md
